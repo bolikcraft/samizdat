@@ -8,7 +8,10 @@
   color-scheme: light;
   --bg: #fdfdfc; --fg: #1a1a18; --muted: #5f5f5a; --accent: #2a6a4a; --line: #e3e3df;
   --callout: #f1f4f2; --code-bg: #f5f5f3;
-  --warn: #c98a2b; --danger: #c0503f; --tip: #2f8f5f;
+  --danger: #c0503f; --tip: #2f8f5f;
+  /* Цвета типов врезок — значения Obsidian: здесь theme-light, в тёмных палитрах theme-dark. */
+  --callout-blue: #086ddd; --callout-cyan: #00bfbc; --callout-green: #08b94e;
+  --callout-orange: #ec7500; --callout-red: #e93147; --callout-purple: #7852ee;
   --panel: rgba(253, 253, 252, 0.86);
   --panel-solid: #fdfdfc;
   --panel-border: rgba(0, 0, 0, 0.10);
@@ -20,14 +23,16 @@
 
 /* Тёмная палитра включается в двух случаях: «как в системе» при тёмной системе и явный
    выбор «тёмная». Набор повторён дважды: обычный CSS не умеет отдать один блок двум условиям.
-   Фон, код, линии и --muted — значения Obsidian (theme-dark): страница не отличается по цвету
-   от заметки в нём. */
+   Фон, код, линии, --muted и цвета врезок — значения Obsidian (theme-dark): страница не отличается
+   по цвету от заметки в нём. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-color-scheme="light"]) {
     color-scheme: dark;
     --bg: #1c1c1c; --fg: #e6e6e3; --muted: #b3b3b3; --accent: #7fbf9a; --line: #333333;
     --callout: #232323; --code-bg: #232323;
-    --warn: #d9a84e; --danger: #d97a68; --tip: #6fbf94;
+    --danger: #d97a68; --tip: #6fbf94;
+    --callout-blue: #027aff; --callout-cyan: #53dfdd; --callout-green: #44cf6e;
+    --callout-orange: #e9973f; --callout-red: #fb464c; --callout-purple: #a882ff;
     --panel: rgba(28, 28, 28, 0.86);
     --panel-solid: #1c1c1c;
     --panel-border: rgba(255, 255, 255, 0.12);
@@ -40,7 +45,9 @@
   color-scheme: dark;
   --bg: #1c1c1c; --fg: #e6e6e3; --muted: #b3b3b3; --accent: #7fbf9a; --line: #333333;
   --callout: #232323; --code-bg: #232323;
-  --warn: #d9a84e; --danger: #d97a68; --tip: #6fbf94;
+  --danger: #d97a68; --tip: #6fbf94;
+  --callout-blue: #027aff; --callout-cyan: #53dfdd; --callout-green: #44cf6e;
+  --callout-orange: #e9973f; --callout-red: #fb464c; --callout-purple: #a882ff;
   --panel: rgba(28, 28, 28, 0.86);
   --panel-solid: #1c1c1c;
   --panel-border: rgba(255, 255, 255, 0.12);
@@ -448,21 +455,67 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
 
 blockquote { margin: 1.2rem 0; padding-left: 1rem; border-left: 4px solid var(--line); color: var(--muted); }
 
+/* Врезки — как в Obsidian (app.css 1.15.1): без рамки и полосы, подложка — 10 % цвета типа, заголовок
+   цветом типа с иконкой. Тип без своего правила и неизвестный тип получают синий, как там.
+   Цвета типов лежат в палитрах выше, иконки — Lucide из комплекта Obsidian. */
 .callout {
+  --callout-color: var(--callout-blue);
+  --callout-icon: var(--icon-pencil);
+  /* Иконки типов — Lucide из комплекта Obsidian, файлы в assets/callout-icons. Не data: в стилях:
+     страница не пускает картинки data: политикой, и браузер молча оставляет пустое место. */
+  --icon-pencil: url("/assets/callout-icons/pencil.svg");
+  --icon-clipboard: url("/assets/callout-icons/clipboard.svg");
+  --icon-info: url("/assets/callout-icons/info.svg");
+  --icon-check-circle: url("/assets/callout-icons/check-circle.svg");
+  --icon-flame: url("/assets/callout-icons/flame.svg");
+  --icon-check: url("/assets/callout-icons/check.svg");
+  --icon-help: url("/assets/callout-icons/help.svg");
+  --icon-warning: url("/assets/callout-icons/warning.svg");
+  --icon-x: url("/assets/callout-icons/x.svg");
+  --icon-zap: url("/assets/callout-icons/zap.svg");
+  --icon-bug: url("/assets/callout-icons/bug.svg");
+  --icon-list: url("/assets/callout-icons/list.svg");
+  --icon-quote: url("/assets/callout-icons/quote.svg");
+  margin: 1em 0;
+  padding: 0.75rem 0.75rem 0.75rem 1rem;
+  border-radius: 4px;
   background: var(--callout);
-  border-left: 4px solid var(--accent);
-  border-radius: 6px;
-  padding: 0.75rem 1rem;
-  margin: 1.2rem 0;
 }
-.callout-title { font-family: system-ui, sans-serif; font-weight: 600; margin-bottom: 0.3rem; }
-.callout-body > :first-child { margin-top: 0; }
-.callout-body > :last-child { margin-bottom: 0; }
-.callout-warning, .callout-caution, .callout-attention { border-left-color: var(--warn); }
-.callout-danger, .callout-error, .callout-bug, .callout-failure, .callout-fail, .callout-missing {
-  border-left-color: var(--danger);
+@supports (color: color-mix(in srgb, red 10%, transparent)) {
+  .callout { background: color-mix(in srgb, var(--callout-color) 10%, transparent); }
 }
-.callout-tip, .callout-success, .callout-check, .callout-done { border-left-color: var(--tip); }
+.callout-summary, .callout-abstract, .callout-tldr { --callout-color: var(--callout-cyan); --callout-icon: var(--icon-clipboard); }
+.callout-info { --callout-color: var(--callout-blue); --callout-icon: var(--icon-info); }
+.callout-todo { --callout-color: var(--callout-blue); --callout-icon: var(--icon-check-circle); }
+.callout-important, .callout-tip, .callout-hint { --callout-color: var(--callout-cyan); --callout-icon: var(--icon-flame); }
+.callout-success, .callout-check, .callout-done { --callout-color: var(--callout-green); --callout-icon: var(--icon-check); }
+.callout-question, .callout-help, .callout-faq { --callout-color: var(--callout-orange); --callout-icon: var(--icon-help); }
+.callout-warning, .callout-caution, .callout-attention { --callout-color: var(--callout-orange); --callout-icon: var(--icon-warning); }
+.callout-failure, .callout-fail, .callout-missing { --callout-color: var(--callout-red); --callout-icon: var(--icon-x); }
+.callout-danger, .callout-error { --callout-color: var(--callout-red); --callout-icon: var(--icon-zap); }
+.callout-bug { --callout-color: var(--callout-red); --callout-icon: var(--icon-bug); }
+.callout-example { --callout-color: var(--callout-purple); --callout-icon: var(--icon-list); }
+.callout-quote, .callout-cite { --callout-color: #9e9e9e; --callout-icon: var(--icon-quote); }
+.callout-title {
+  display: flex;
+  gap: 0.25rem;
+  align-items: flex-start;
+  color: var(--callout-color);
+  font-weight: 700;
+  line-height: 1.3;
+}
+/* Иконка — маска, окрашенная цветом заголовка: разметку ядра трогать не нужно. Браузер без масок
+   показывает врезку без иконки, а не с залитым квадратом. */
+@supports (mask-image: linear-gradient(#000, #000)) or (-webkit-mask-image: linear-gradient(#000, #000)) {
+  .callout-title::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 1rem; height: 1rem;
+    background: currentColor;
+    -webkit-mask: var(--callout-icon) center / contain no-repeat;
+    mask: var(--callout-icon) center / contain no-repeat;
+  }
+}
 
 .login { margin: 1rem auto; display: grid; gap: 0.75rem; max-width: 20rem; }
 .login label { display: grid; gap: 0.3rem; font-family: system-ui, sans-serif; font-size: 0.9rem; color: var(--muted); }

@@ -129,6 +129,11 @@ The diagram script uses Mermaid 11.17.2: the file `dist/mermaid.min.js` from the
 `app/assets/vendor/mermaid.min.js`, and its MIT license is in `app/assets/vendor/mermaid.LICENSE`. The script loads
 Mermaid only on a page with a diagram.
 
+A callout in a note (`> [!note] Title`) becomes `div.callout.callout-<type>` with `div.callout-title` and
+`div.callout-body`. The default theme paints it like Obsidian does: the color of the type tints the background,
+the title and the icon. The icons are from Lucide and are in `assets/callout-icons/`. The license is in
+`assets/callout-icons/LICENSE`.
+
 The script of the layout buttons sets attributes on `<html>`. The theme uses them in its CSS:
 
 - `data-controls`: the script runs. Show the layout buttons only with this attribute.
