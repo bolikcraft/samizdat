@@ -234,6 +234,23 @@ public static class ShareEndpoints
 
             return BackToArticle(slug);
         }).RequireValidToken();
+
+        // Удаление из меню статьи в шапке: slug приходит полем формы, как у /visibility.
+        // Сегмент delete зарезервирован. Статьи больше нет — ведём на главную.
+        app.MapPost("/delete", async (HttpContext context, SamizdatDbContext db, ClaimsPrincipal user,
+                                      ArticleFiles files, ILogger<Program> logger) =>
+        {
+            if (!ArticleAccess.CanDelete(ArticleAccess.RoleOf(user)))
+                return Results.StatusCode(StatusCodes.Status403Forbidden);
+
+            var form = await context.Request.ReadFormAsync();
+            var slug = form["slug"].ToString();
+            if (slug.Length == 0) return Results.BadRequest("Нет статьи");
+            if (!await ApiEndpoints.RemoveArticleAsync(db, files, slug, logger))
+                return Results.BadRequest("Плохой slug");
+
+            return Results.Redirect("/");
+        }).RequireValidToken();
     }
 
     // Kestrel не пишет не-ASCII в заголовок Location и отвечает 500: slug кодируем сами. Здесь,

@@ -23,6 +23,42 @@ public static class ApiEndpoints
     static Task LockSlug(SamizdatDbContext db, string slug)
         => db.Database.ExecuteSqlAsync($"SELECT pg_advisory_xact_lock({SlugLockNamespace}, hashtext({slug}))");
 
+    /// Удаление статьи для обоих входов — API по токену и формы из шапки: плохой slug отвергается
+    /// до диска, дальше транзакция, блокировка slug, строка (ссылки и линии поиска уходят
+    /// каскадом) и папка на диске. false — плохой slug, ничего не тронуто. Статьи уже нет — true:
+    /// повторное удаление не ошибка.
+    internal static async Task<bool> RemoveArticleAsync(SamizdatDbContext db, ArticleFiles files,
+                                                         string slug, ILogger logger)
+    {
+        if (!ArticleFiles.IsValidSlug(slug)) return false;
+
+        await using var transaction = await db.Database.BeginTransactionAsync();
+        await LockSlug(db, slug);
+
+        // Строка и файл — одна транзакция: откажет удаление с диска, откатится и удаление
+        // строки. Итог такого отказа — «строка без файла» (лог ниже плюс предупреждение
+        // IndexBackfill при следующем старте), а не тихий мусор, как было бы у «файла без
+        // строки». Удаление с диска остаётся под той же блокировкой: конкурентный PUT ждёт
+        // её снятия, а не застаёт каталог на полпути.
+        var row = await db.Articles.FindAsync(slug);
+        if (row is not null)
+        {
+            db.Articles.Remove(row);
+            await db.SaveChangesAsync();
+        }
+        try
+        {
+            files.Remove(slug);
+        }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+        {
+            logger.LogError(error, "Статья {Slug}: не удалось удалить файлы с диска", slug);
+            throw;
+        }
+        await transaction.CommitAsync();
+        return true;
+    }
+
     public static void MapApi(this WebApplication app)
     {
         // Bearer-токен, не cookie: antiforgery здесь неприменим в принципе, отключаем на всю группу
@@ -151,35 +187,9 @@ public static class ApiEndpoints
 
         api.MapDelete("/articles/{slug}", async (string slug, ArticleFiles files, SamizdatDbContext db,
                                                  ILogger<Program> logger) =>
-        {
-            if (!ArticleFiles.IsValidSlug(slug)) return Results.BadRequest("Плохой slug");
-
-            await using var transaction = await db.Database.BeginTransactionAsync();
-            await LockSlug(db, slug);
-
-            // Строка и файл — одна транзакция: откажет удаление с диска, откатится и удаление
-            // строки. Итог такого отказа — «строка без файла» (лог ниже плюс предупреждение
-            // IndexBackfill при следующем старте), а не тихий мусор, как было бы у «файла без
-            // строки». Удаление с диска остаётся под той же блокировкой: конкурентный PUT ждёт
-            // её снятия, а не застаёт каталог на полпути.
-            var row = await db.Articles.FindAsync(slug);
-            if (row is not null)
-            {
-                db.Articles.Remove(row);
-                await db.SaveChangesAsync();
-            }
-            try
-            {
-                files.Remove(slug);
-            }
-            catch (Exception error) when (error is IOException or UnauthorizedAccessException)
-            {
-                logger.LogError(error, "Статья {Slug}: не удалось удалить файлы с диска", slug);
-                throw;
-            }
-            await transaction.CommitAsync();
-            return Results.Ok();
-        });
+            !await RemoveArticleAsync(db, files, slug, logger)
+                ? Results.BadRequest("Плохой slug")
+                : Results.Ok());
 
         api.MapGet("/articles/{slug}.md", (string slug, ArticleFiles files) =>
         {

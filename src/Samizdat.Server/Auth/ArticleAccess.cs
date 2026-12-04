@@ -30,6 +30,8 @@ public static class ArticleAccess
 
     public static bool CanSwitchVisibility(UserRole? role) => role == UserRole.Owner;
 
+    public static bool CanDelete(UserRole? role) => role == UserRole.Owner;
+
     public static bool CanDownload(ArticleVisibility visibility, UserRole? role, DownloadPolicy policy)
         => CanRead(visibility, role) && (role == UserRole.Owner || policy.Readers);
 
