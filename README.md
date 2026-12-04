@@ -112,6 +112,10 @@ The scripts find these elements in the templates of the theme:
   button in `span.share-label`. The name is for screen readers; the theme hides it. The default theme
   puts the button in the bottom right corner of the window and opens the panel above the button.
   The scripts close an open panel when the person clicks outside it.
+- `details.article-menu` in `header.top`: the menu of the article for the owner. Put it on each page
+  with the tree, and hide it with `hidden` when the page has no article. The soft navigation script
+  replaces it from the new page. `form[data-confirm]`: the forms script shows the text of the
+  attribute as a question before it sends the form.
 - `button.copy-link` with `data-url` and `data-copied`: the button that copies a link.
 - `button#sidebar-toggle`: the button that collapses the side column. The script sets `aria-expanded` on it.
 - `button#reading-toggle`: the button of the reading mode. Put it outside `<main>`, because the scripts replace

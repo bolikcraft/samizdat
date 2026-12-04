@@ -115,18 +115,19 @@ body {
 .top-home img { flex-shrink: 0; width: 1.4em; height: 1.4em; }
 .top-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-/* Меню владельца: <details> без js, раскрывается вправо под именем. */
-.user-menu { position: relative; font-family: system-ui, sans-serif; font-size: 0.9rem; }
-.user-menu summary {
+/* Меню владельца: <details> без js, раскрывается вправо под именем. Правила общие для меню
+   владельца и меню действий статьи. */
+.user-menu, .article-menu { position: relative; font-family: system-ui, sans-serif; font-size: 0.9rem; }
+.user-menu summary, .article-menu summary {
   cursor: pointer;
   list-style: none;
   color: var(--fg);
   font-weight: bold;
   padding: 0.3rem 0.5rem;
 }
-.user-menu summary::-webkit-details-marker { display: none; }
-.user-menu[open] summary { color: var(--accent); }
-.user-menu ul {
+.user-menu summary::-webkit-details-marker, .article-menu summary::-webkit-details-marker { display: none; }
+.user-menu[open] summary, .article-menu[open] summary { color: var(--accent); }
+.user-menu ul, .article-menu ul {
   position: absolute;
   right: 0;
   top: 100%;
@@ -141,8 +142,8 @@ body {
   border-radius: 6px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
-.user-menu li { margin: 0; }
-.user-menu a, .user-menu button {
+.user-menu li, .article-menu li { margin: 0; }
+.user-menu a, .user-menu button, .article-menu button {
   display: block;
   width: 100%;
   padding: 0.4rem 0.5rem;
@@ -155,10 +156,34 @@ body {
   border-radius: 4px;
   cursor: pointer;
 }
-.user-menu a:hover, .user-menu button:hover { background: var(--callout); }
-.user-menu form { margin: 0; }
+.user-menu a:hover, .user-menu button:hover, .article-menu button:hover { background: var(--callout); }
+.user-menu form, .article-menu form { margin: 0; }
+/* Кнопка меню статьи — небольшой квадрат с рамкой, как поле поиска в шапке. На сам .article-menu
+   display не ставим: иначе атрибут hidden перестанет скрывать элемент без статьи. */
+.article-menu summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  font-size: 1.1rem;
+  line-height: 1.2;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.article-menu summary:hover { border-color: var(--accent); }
+/* Название кнопки читает только экранный диктор. */
+.article-menu summary .menu-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
-.top .search { margin: 0; }
+/* Кнопка «⋯» и меню пользователя прижаты вправо и стоят вплотную: свободное место шапки
+   делится по обе стороны поиска. */
+.top .search { margin: 0 auto; }
 .top .search input, .search-page input {
   padding: 0.3rem 0.5rem; border: 1px solid var(--line); border-radius: 6px;
   background: var(--bg); color: var(--fg); font-family: system-ui, sans-serif; font-size: 0.9rem;
@@ -213,9 +238,9 @@ body {
   -webkit-backdrop-filter: blur(16px) saturate(1.4);
 }
 
-/* Боковик и меню владельца висят над снимком; без размытия они становятся плотными. */
+/* Боковик, меню владельца и меню статьи висят над снимком; без размытия они становятся плотными. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .sidebar, .user-menu ul { background: var(--panel-solid); }
+  .sidebar, .user-menu ul, .article-menu ul { background: var(--panel-solid); }
   /* Запасной фон панели стоит раньше её основного правила, поэтому специфичность выше. */
   .shell main > .share > :not(summary) { background: var(--panel-solid); }
 }
