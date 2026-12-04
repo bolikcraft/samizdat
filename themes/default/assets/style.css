@@ -190,6 +190,35 @@ body {
   white-space: nowrap;
 }
 
+/* Окно вопроса создаёт app/assets/forms.js, тексты берёт у формы. Вид задаёт тема. */
+dialog.confirm {
+  width: min(26rem, calc(100% - 2rem));
+  padding: 1.25rem;
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+}
+dialog.confirm::backdrop { background: rgb(0 0 0 / 0.55); }
+dialog.confirm .confirm-question {
+  margin: 0; font-family: system-ui, sans-serif; font-size: 1rem; line-height: 1.5;
+}
+dialog.confirm .confirm-actions {
+  display: flex; justify-content: flex-end; gap: 0.6rem; margin-top: 1.25rem;
+}
+dialog.confirm button {
+  min-height: 2.125rem; padding: 0 1rem; border-radius: 8px;
+  font: 600 0.875rem/1.2 system-ui, sans-serif; cursor: pointer;
+}
+dialog.confirm .confirm-cancel { color: var(--fg); background: none; border: 1px solid var(--line); }
+dialog.confirm .confirm-cancel:hover { border-color: var(--fg); }
+dialog.confirm .confirm-ok { color: var(--danger); background: none; border: 1px solid var(--danger); }
+dialog.confirm .confirm-ok:hover { background: var(--danger); color: var(--bg); }
+html:has(dialog.confirm[open]) { overflow: hidden; }
+
 /* Кнопка «⋯» и меню пользователя прижаты вправо и стоят вплотную: свободное место шапки
    делится по обе стороны поиска. */
 .top .search { margin: 0 auto; }
@@ -252,6 +281,8 @@ body {
   .sidebar, .user-menu ul, .article-menu ul { background: var(--panel-solid); }
   /* Запасной фон панели стоит раньше её основного правила, поэтому специфичность выше. */
   .shell main > .share > :not(summary) { background: var(--panel-solid); }
+  /* Окно вопроса висит над страницей, как меню: без размытия оно тоже становится плотным. */
+  dialog.confirm { background: var(--panel-solid); }
 }
 /* Переключатель дерева нужен только узкому экрану. */
 .nav-switch { display: none; }
