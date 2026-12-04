@@ -215,7 +215,7 @@ body {
 
 /* Боковик и меню владельца висят над снимком; без размытия они становятся плотными. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .sidebar, .user-menu ul { background: var(--panel-solid); }
+  .sidebar, .user-menu ul, main > .share > :not(summary) { background: var(--panel-solid); }
 }
 /* Переключатель дерева нужен только узкому экрану. */
 .nav-switch { display: none; }
@@ -536,35 +536,60 @@ button.is-busy::after {
 }
 .download-link:hover { background: var(--accent); color: var(--bg); }
 
-.share { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
-.share > summary {
+/* Кнопка «Поделиться» в углу окна, только прямой ребёнок <main>: чистка оставляет в тексте
+   статьи class, и своя заметка с таким же блоком не должна улетать в угол. Край кнопки в 24px
+   от окна: рамка панели статьи в 9px и полоса прокрутки темы в 6px остаются открытыми.
+   z-index выше .top: шапка не закрывает кнопку. */
+main > .share { position: fixed; right: 1.5rem; bottom: 1rem; z-index: 3; }
+main > .share > summary {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
   cursor: pointer;
   list-style: none;
-  font-family: system-ui, sans-serif;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--muted);
+  color: var(--bg);
+  background: var(--accent);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
 }
-.share > summary::-webkit-details-marker { display: none; }
-/* Галочка из двух рамок квадрата: у шрифтовых ▸ ▾ толщина и размер пляшут от шрифта,
-   а эта под текст не подстраивается и поворачивается при раскрытии. */
-.share > summary::before {
-  content: "";
-  width: 0.4rem;
-  height: 0.4rem;
-  margin-left: 0.15rem;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: rotate(-45deg);
+main > .share > summary::-webkit-details-marker { display: none; }
+/* Рамка цветом акцента сливается с залитой ею кнопкой, поэтому цвет рамки фокуса — var(--fg). */
+main > .share > summary:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+/* Название кнопки читает только экранный диктор. Селектор привязан к summary: правило без
+   предков спрятало бы такой же <span> в тексте статьи. */
+main > .share > summary .share-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
-.share[open] > summary { color: var(--fg); }
-.share[open] > summary::before { transform: rotate(45deg); }
-@media (prefers-reduced-motion: no-preference) {
-  .share > summary::before { transition: transform 0.15s ease; }
+/* Панель над кнопкой; max-height держит её верх в 8px от верха окна. */
+main > .share > :not(summary) {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.5rem);
+  width: min(26rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 4.75rem);
+  margin: 0;
+  padding: 1rem;
+  overflow-y: auto;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
 }
+/* Поле адреса (14rem) с кнопкой «Copy» не влезают в панель на узком окне: в панели появляется
+   горизонтальная полоса. */
+main > .share .link-cell .link-url { min-width: 0; }
+/* Место над кнопкой в конце прокрутки: низ текста в 8 + 1 + 64 = 73px от низа окна, верх кнопки
+   в 16 + 44 = 60px, запас 13px. Меньше не ставить. */
+.shell main:has(> .share) { padding-bottom: 4rem; }
 
 .share-form { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: end; margin-top: 0.75rem; }
 .share-form label {

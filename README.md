@@ -105,6 +105,10 @@ The scripts find these elements in the templates of the theme:
 - `form.visibility-form`, `details.share` and `form.share-form` in it: the forms of an article.
   Put `form.visibility-form` and `details.share` directly in `<main>`. The scripts do not look for
   them deeper, because the text of an article can have elements with the same classes.
+- `details.share`: the share block of an article. The `<summary>` holds the icon and the name of the
+  button in `span.share-label`. The name is for screen readers; the theme hides it. The default theme
+  puts the button in the bottom right corner of the window and opens the panel above the button.
+  The scripts close an open panel when the person clicks outside it.
 - `button.copy-link` with `data-url` and `data-copied`: the button that copies a link.
 - `button#sidebar-toggle`: the button that collapses the side column. The script sets `aria-expanded` on it.
 - `button#reading-toggle`: the button of the reading mode. Put it outside `<main>`, because the scripts replace
