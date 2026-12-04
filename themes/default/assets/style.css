@@ -556,6 +556,7 @@ main > .share > summary {
   border-radius: 8px;
   box-shadow: var(--shadow);
 }
+main > .share > summary:hover { filter: brightness(1.08); }
 main > .share > summary::-webkit-details-marker { display: none; }
 /* Рамка цветом акцента сливается с залитой ею кнопкой, поэтому цвет рамки фокуса — var(--fg). */
 main > .share > summary:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
@@ -589,7 +590,8 @@ main > .share > :not(summary) {
 /* Поле адреса (14rem) с кнопкой «Copy» не влезают в панель на узком окне: в панели появляется
    горизонтальная полоса. */
 main > .share .link-cell .link-url { min-width: 0; }
-/* Колонка auto тянется за полем адреса, и сетка шире панели; minmax(0, 1fr) держит её в ширину панели. */
+/* Колонка auto тянется за полем адреса, и сетка шире панели;
+   minmax(0, 1fr) держит её в ширину панели. */
 main > .share .share-live { grid-template-columns: minmax(0, 1fr); }
 /* Место над кнопкой в конце прокрутки: низ текста в 8 + 1 + 64 = 73px от низа окна, верх кнопки
    в 16 + 44 = 60px, запас 13px. Меньше не ставить. */

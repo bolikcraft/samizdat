@@ -22,4 +22,16 @@ public class ShareButtonStyleTests
     [Fact]
     public void Article_keeps_room_above_the_button_at_the_end_of_the_scroll() =>
         Assert.Matches(@"main:has\(>\s*\.share\)\s*\{[^}]*padding-bottom", Style);
+
+    // Ширина колонки сетки не зависит от самого широкого содержимого: иначе на узком окне
+    // панель с живой ссылкой шире себя и получает горизонтальную полосу.
+    [Fact]
+    public void Live_link_grid_stays_within_the_panel() =>
+        Assert.Matches(@"\.share-live\s*\{[^}]*grid-template-columns\s*:\s*minmax\(0,\s*1fr\)", Style);
+
+    // Запасной фон стоит раньше основного правила панели и весит столько же: без более сильного
+    // селектора (.shell) в браузере без backdrop-filter панель остаётся прозрачной.
+    [Fact]
+    public void Panel_has_a_solid_fallback_background_without_blur() =>
+        Assert.Matches(@"\.shell main\s*>\s*\.share\s*>\s*:not\(summary\)\s*\{[^}]*background\s*:\s*var\(--panel-solid\)", Style);
 }
