@@ -382,6 +382,16 @@ public class PublishApiTests(DatabaseFixture database) : IDisposable
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
     }
 
+    [Fact]
+    public async Task Slug_delete_is_reserved()
+    {
+        var (_, client) = StartWithToken();
+
+        var response = await client.PutAsync("/api/articles/delete", Article("---\ntitle: Удалить\n---\n\nтекст"));
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+    }
+
     [Theory]
     [InlineData("a%5Cb")]
     [InlineData("..%5C..%5Cevil")]

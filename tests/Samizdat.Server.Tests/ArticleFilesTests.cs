@@ -157,6 +157,10 @@ public class ArticleFilesTests : IDisposable
         => Assert.True(ArticleFiles.IsReservedSlug("download"));
 
     [Fact]
+    public void Delete_is_a_reserved_slug()
+        => Assert.True(ArticleFiles.IsReservedSlug("delete"));
+
+    [Fact]
     public void Attachments_list_everything_but_the_source()
     {
         files.Replace("tayna", "текст"u8.ToArray(), [("ezh.png", [1, 2, 3]), ("abc.png", [4])]);

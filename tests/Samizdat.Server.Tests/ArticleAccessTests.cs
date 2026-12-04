@@ -42,6 +42,13 @@ public class ArticleAccessTests
         => Assert.Equal(allowed, ArticleAccess.CanSwitchVisibility(role));
 
     [Theory]
+    [InlineData(UserRole.Owner, true)]
+    [InlineData(UserRole.Reader, false)]
+    [InlineData(null, false)]
+    public void Only_the_owner_deletes_an_article(UserRole? role, bool allowed)
+        => Assert.Equal(allowed, ArticleAccess.CanDelete(role));
+
+    [Theory]
     // Владельцу переключатель не указ: своё он качает всегда.
     [InlineData(ArticleVisibility.Private, UserRole.Owner, false, true)]
     [InlineData(ArticleVisibility.Shared, UserRole.Owner, false, true)]
