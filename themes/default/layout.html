@@ -32,7 +32,7 @@
     <summary title="{{ t.article.menu }}">⋯<span class="menu-label">{{ t.article.menu }}</span></summary>
     <ul>
       {{ if article }}
-      <li><form method="post" action="/delete" data-confirm="{{ t.article.delete_confirm | string.replace "{0}" (article.title | html.escape) }}">
+      <li><form method="post" action="/delete" data-confirm="{{ t.article.delete_confirm | string.replace "{0}" (article.title | html.escape) }}" data-confirm-cancel="{{ t.common.cancel }}">
         {{ antiforgery }}
         <input type="hidden" name="slug" value="{{ article.slug | html.escape }}">
         <button type="submit">{{ t.article.delete }}</button>

@@ -2,6 +2,7 @@
 // ответом приходит она же целиком, из ответа берутся свежие блоки и встают вместо старых.
 // Сервер про это не знает и всегда отвечает редиректом на статью: без скрипта форма уходит
 // обычным POST, и браузер рисует страницу заново.
+// Форма с data-confirm сначала показывает своё окно: системное окно браузера тема не красит.
 (function () {
   var SWAPPED = "form.visibility-form, form.share-form";
 
@@ -14,10 +15,11 @@
 
   document.addEventListener("submit", function (event) {
     var form = event.target;
-    // Форма с data-confirm сначала задаёт вопрос из атрибута. Отказ — форма не уходит.
+    // Форма с data-confirm сначала показывает окно вопроса. Отказ — форма не уходит.
     var question = form.getAttribute("data-confirm");
-    if (question && !window.confirm(question)) {
+    if (question) {
       event.preventDefault();
+      ask(form, question);
       return;
     }
     var button = submitter(form, event.submitter);
@@ -59,6 +61,50 @@
     return form.querySelector("button[type=submit], button:not([type])");
   }
 
+  // Окно вопроса: одно на страницу, вне <main>, который меняет мягкий переход. Системное окно
+  // браузера тема не красит, поэтому разметку строим сами, а вид задаёт тема.
+  var dialog = null;
+  var pending = null;
+
+  function ask(form, question) {
+    if (!dialog) dialog = build();
+    pending = form;
+    dialog.querySelector(".confirm-question").textContent = question;
+    // Подтверждение называется как кнопка отправки самой формы.
+    var button = submitter(form);
+    dialog.querySelector(".confirm-ok").textContent = button ? button.textContent : "";
+    dialog.querySelector(".confirm-cancel").textContent =
+      form.getAttribute("data-confirm-cancel") || "";
+    dialog.showModal();
+    // Фокус на отказе: Enter сразу после открытия ничего не отправляет.
+    dialog.querySelector(".confirm-cancel").focus();
+  }
+
+  function build() {
+    var element = document.createElement("dialog");
+    element.className = "confirm";
+    element.setAttribute("aria-labelledby", "confirm-question");
+    element.innerHTML = '<div class="confirm-body">' +
+      '<p class="confirm-question" id="confirm-question"></p>' +
+      '<div class="confirm-actions">' +
+      '<button type="button" class="confirm-cancel"></button>' +
+      '<button type="button" class="confirm-ok"></button></div></div>';
+    document.body.appendChild(element);
+
+    element.addEventListener("click", function (event) {
+      // Щелчок по затемнению попадает в само окно, щелчок по панели — внутрь .confirm-body.
+      if (!event.target.closest(".confirm-body")) element.close();
+      else if (event.target.closest(".confirm-cancel")) element.close();
+      else if (event.target.closest(".confirm-ok")) {
+        var form = pending;
+        element.close();
+        // submit() не вызывает событие submit: второго вопроса не будет.
+        if (form) form.submit();
+      }
+    });
+    return element;
+  }
+
   function swap(html, button) {
     var fresh = new DOMParser().parseFromString(html, "text/html");
 
@@ -88,6 +134,14 @@
     var live = document.querySelector("#nav-tree a[aria-current=page]");
     var next = fresh.querySelector("#nav-tree a[aria-current=page]");
     if (live && next) live.className = next.className;
+  }
+
+  // «Назад» при открытом окне меняет страницу под ним. Окно закрываем: иначе подтверждение
+  // ушло бы от формы прежней статьи.
+  if (typeof window.Navigation === "function" && window.navigation instanceof window.Navigation) {
+    navigation.addEventListener("navigate", function () {
+      if (dialog && dialog.open) dialog.close();
+    });
   }
 
   // Раскрытая панель «Поделиться» закрывается щелчком мимо неё. Слушаем document: блок
