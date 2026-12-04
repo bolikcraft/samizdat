@@ -615,6 +615,22 @@ public class ShareLinkTests : IDisposable
     }
 
     [Fact]
+    public async Task Share_button_has_an_icon_and_a_hidden_name()
+    {
+        using var factory = StartFactory();
+        WriteArticle("statya", "Текст статьи.");
+        RegisterArticle(factory, "statya", "Про ежей");
+        var client = await LoginClient(factory);
+
+        var html = await client.GetStringAsync("/statya");
+
+        // Текста на кнопке нет: название читают программы озвучивания, поэтому оно остаётся в разметке.
+        Assert.Contains("<summary title=\"Share\"><svg viewBox=\"0 0 24 24\"", html);
+        Assert.Contains("fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">", html);
+        Assert.Contains("<span class=\"share-label\">Share</span></summary>", html);
+    }
+
+    [Fact]
     public async Task Link_without_a_term_has_no_expiry()
     {
         using var factory = StartFactory();
