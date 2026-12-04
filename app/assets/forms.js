@@ -83,4 +83,11 @@
     var next = fresh.querySelector("#nav-tree a[aria-current=page]");
     if (live && next) live.className = next.className;
   }
+
+  // Раскрытая панель «Поделиться» закрывается щелчком мимо неё. Слушаем document: блок
+  // заменяется новым после отправки формы, и слушатель на самом блоке пропадёт вместе с ним.
+  document.addEventListener("click", function (event) {
+    var share = main && main.querySelector(":scope > details.share[open]");
+    if (share && !share.contains(event.target)) share.open = false;
+  });
 })();
