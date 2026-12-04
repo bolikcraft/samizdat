@@ -1,7 +1,10 @@
 {
   "article.backlinks": "Artigos que mencionam este",
   "article.close": "Tornar privado",
+  "article.delete": "Excluir",
+  "article.delete_confirm": "Excluir “{0}” do site? Os links de convidado vão parar de funcionar.",
   "article.download": "Baixar {0}",
+  "article.menu": "Ações do artigo",
   "article.open": "Mostrar aos usuários",
   "article.private": "Só meu",
   "article.visible": "Visível aos usuários",

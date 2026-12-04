@@ -1,7 +1,10 @@
 {
   "article.backlinks": "Şu makalelerde geçiyor",
   "article.close": "Gizle",
+  "article.delete": "Sil",
+  "article.delete_confirm": "“{0}” siteden silinsin mi? Misafir bağlantıları artık çalışmaz.",
   "article.download": "{0} indir",
+  "article.menu": "Yazı işlemleri",
   "article.open": "Kullanıcılara aç",
   "article.private": "Yalnızca benim",
   "article.visible": "Kullanıcılar görebilir",

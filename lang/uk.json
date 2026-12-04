@@ -1,7 +1,10 @@
 {
   "article.backlinks": "Згадується в",
   "article.close": "Закрити",
+  "article.delete": "Видалити",
+  "article.delete_confirm": "Видалити «{0}» з сайта? Гостьові посилання на неї перестануть працювати.",
   "article.download": "Завантажити {0}",
+  "article.menu": "Дії зі статтею",
   "article.open": "Відкрити користувачам",
   "article.private": "Тільки моя",
   "article.visible": "Видна користувачам",

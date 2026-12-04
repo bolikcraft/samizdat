@@ -1,7 +1,10 @@
 {
   "article.backlinks": "Споменава се в тези статии",
   "article.close": "Направи лична",
+  "article.delete": "Изтрий",
+  "article.delete_confirm": "Да изтриете ли „{0}“ от сайта? Връзките за гости към нея вече няма да работят.",
   "article.download": "Изтегли {0}",
+  "article.menu": "Действия със статията",
   "article.open": "Отвори за потребителите",
   "article.private": "Само моя",
   "article.visible": "Потребителите я виждат",

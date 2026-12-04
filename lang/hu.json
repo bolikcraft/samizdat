@@ -1,7 +1,10 @@
 {
   "article.backlinks": "Ezek a cikkek hivatkoznak rá",
   "article.close": "Elrejtés",
+  "article.delete": "Törlés",
+  "article.delete_confirm": "Törlöd „{0}” cikket a webhelyről? A vendégeknek adott linkek ezután nem működnek.",
   "article.download": "{0} letöltése",
+  "article.menu": "Műveletek a cikkel",
   "article.open": "Megnyitás a felhasználóknak",
   "article.private": "Csak az enyém",
   "article.visible": "A felhasználók látják",

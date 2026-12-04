@@ -1,7 +1,10 @@
 {
   "article.backlinks": "言及している記事",
   "article.close": "非公開にする",
+  "article.delete": "消す",
+  "article.delete_confirm": "「{0}」をサイトから消しますか？ゲスト用リンクはもう使えなくなります。",
   "article.download": "{0}をダウンロード",
+  "article.menu": "記事の操作",
   "article.open": "利用者に公開",
   "article.private": "自分だけ",
   "article.visible": "利用者に公開中",

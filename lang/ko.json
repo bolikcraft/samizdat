@@ -1,7 +1,10 @@
 {
   "article.backlinks": "이 글을 언급한 글",
   "article.close": "비공개로 바꾸기",
+  "article.delete": "삭제",
+  "article.delete_confirm": "사이트에서 “{0}” 글을 삭제할까요? 손님 링크는 더 이상 열리지 않습니다.",
   "article.download": "{0} 다운로드",
+  "article.menu": "글 작업",
   "article.open": "사용자에게 공개",
   "article.private": "나만 보기",
   "article.visible": "사용자가 볼 수 있음",

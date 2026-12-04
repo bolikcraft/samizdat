@@ -1,7 +1,10 @@
 {
   "article.backlinks": "Genoemd in deze artikelen",
   "article.close": "Privé maken",
+  "article.delete": "Verwijderen",
+  "article.delete_confirm": "“{0}” van de site verwijderen? Gastlinks daarheen werken dan niet meer.",
   "article.download": "Download {0}",
+  "article.menu": "Acties voor het artikel",
   "article.open": "Aan gebruikers tonen",
   "article.private": "Alleen van mij",
   "article.visible": "Zichtbaar voor gebruikers",

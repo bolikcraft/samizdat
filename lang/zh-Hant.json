@@ -1,7 +1,10 @@
 {
   "article.backlinks": "這些文章提到它",
   "article.close": "設為私密",
+  "article.delete": "刪除",
+  "article.delete_confirm": "從網站刪除「{0}」？訪客連結將不再有效。",
   "article.download": "下載 {0}",
+  "article.menu": "文章操作",
   "article.open": "開放給使用者",
   "article.private": "只有我看得到",
   "article.visible": "使用者看得到",

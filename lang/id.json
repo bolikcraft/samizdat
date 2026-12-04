@@ -1,7 +1,10 @@
 {
   "article.backlinks": "Disebut di artikel ini",
   "article.close": "Jadikan pribadi",
+  "article.delete": "Hapus",
+  "article.delete_confirm": "Hapus “{0}” dari situs? Tautan tamu ke artikel ini tidak akan berfungsi lagi.",
   "article.download": "Unduh {0}",
+  "article.menu": "Tindakan artikel",
   "article.open": "Buka untuk pengguna",
   "article.private": "Hanya milik saya",
   "article.visible": "Pengguna dapat melihatnya",

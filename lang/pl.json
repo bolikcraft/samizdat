@@ -1,7 +1,10 @@
 {
   "article.backlinks": "Wspominają o niej te artykuły",
   "article.close": "Ukryj",
+  "article.delete": "Usuń",
+  "article.delete_confirm": "Usunąć „{0}” z witryny? Linki dla gości przestaną działać.",
   "article.download": "Pobierz {0}",
+  "article.menu": "Działania na artykule",
   "article.open": "Pokaż użytkownikom",
   "article.private": "Tylko moja",
   "article.visible": "Użytkownicy ją widzą",

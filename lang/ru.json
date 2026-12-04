@@ -1,7 +1,10 @@
 {
   "article.backlinks": "Упоминается в",
   "article.close": "Закрыть",
+  "article.delete": "Удалить",
+  "article.delete_confirm": "Удалить «{0}» с сайта? Гостевые ссылки на неё перестанут работать.",
   "article.download": "Скачать {0}",
+  "article.menu": "Действия со статьёй",
   "article.open": "Открыть пользователям",
   "article.private": "Только моя",
   "article.visible": "Видна пользователям",

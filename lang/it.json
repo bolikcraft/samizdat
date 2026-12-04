@@ -1,7 +1,10 @@
 {
   "article.backlinks": "Citata in questi articoli",
   "article.close": "Rendi privata",
+  "article.delete": "Elimina",
+  "article.delete_confirm": "Eliminare «{0}» dal sito? I link per gli ospiti non funzioneranno più.",
   "article.download": "Scarica {0}",
+  "article.menu": "Azioni dell’articolo",
   "article.open": "Apri agli utenti",
   "article.private": "Solo mia",
   "article.visible": "Visibile agli utenti",

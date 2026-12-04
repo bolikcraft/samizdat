@@ -1,7 +1,10 @@
 {
   "article.backlinks": "提到它的文章",
   "article.close": "设为私密",
+  "article.delete": "删除",
+  "article.delete_confirm": "从站点删除“{0}”？访客链接将不再有效。",
   "article.download": "下载 {0}",
+  "article.menu": "文章操作",
   "article.open": "向用户公开",
   "article.private": "仅自己可见",
   "article.visible": "用户可以看到",

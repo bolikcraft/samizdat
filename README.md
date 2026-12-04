@@ -25,6 +25,9 @@ the people you allow.
 - **Publish from the vault.** The `push` command sends the notes that have `publish: true`.
   It can remove from the server the notes that you deleted (`--prune`), and it can show the plan
   first (`--dry-run`). The `pull` command reads one note back.
+- **Delete from the site.** The owner opens an article and presses `⋯` in the header. The server
+  removes the article with its guest links. The note in your vault does not change: `push` publishes
+  the article again while the note has `publish: true`.
 - **Pages.** The server makes the HTML on request and keeps it in a cache. It shows wiki links,
   image embeds, callouts and code with colors.
 - **Navigation.** The side bar shows the folder tree of your vault, with a filter by title.

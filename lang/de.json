@@ -1,7 +1,10 @@
 {
   "article.backlinks": "Diese Artikel nennen ihn",
   "article.close": "Privat machen",
+  "article.delete": "Löschen",
+  "article.delete_confirm": "„{0}“ von der Website löschen? Gastlinks dorthin funktionieren dann nicht mehr.",
   "article.download": "{0} herunterladen",
+  "article.menu": "Aktionen für den Artikel",
   "article.open": "Den Benutzern zeigen",
   "article.private": "Nur für mich",
   "article.visible": "Die Benutzer sehen ihn",

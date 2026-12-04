@@ -25,6 +25,22 @@
            placeholder="{{ t.layout.search }}" autocomplete="off" aria-label="{{ t.layout.search_hint }}">
   </form>
   {{ end }}
+  {{~## Меню действий статьи — только владельцу. Элемент есть на каждой его странице, а без
+  статьи скрыт: скрипт мягкого перехода заменяет его меню открытой статьи. ##~}}
+  {{ if user && user.is_owner }}
+  <details class="article-menu"{{ if !article }} hidden{{ end }}>
+    <summary title="{{ t.article.menu }}">⋯<span class="menu-label">{{ t.article.menu }}</span></summary>
+    <ul>
+      {{ if article }}
+      <li><form method="post" action="/delete" data-confirm="{{ t.article.delete_confirm | string.replace "{0}" (article.title | html.escape) }}">
+        {{ antiforgery }}
+        <input type="hidden" name="slug" value="{{ article.slug | html.escape }}">
+        <button type="submit">{{ t.article.delete }}</button>
+      </form></li>
+      {{ end }}
+    </ul>
+  </details>
+  {{ end }}
   {{ if user }}
   <details class="user-menu">
     <summary>{{ user.login | html.escape }}</summary>

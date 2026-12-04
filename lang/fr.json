@@ -1,7 +1,10 @@
 {
   "article.backlinks": "Ces articles le citent",
   "article.close": "Rendre privé",
+  "article.delete": "Supprimer",
+  "article.delete_confirm": "Supprimer « {0} » du site ? Les liens invités ne marcheront plus.",
   "article.download": "Télécharger {0}",
+  "article.menu": "Actions de l’article",
   "article.open": "Ouvrir aux utilisateurs",
   "article.private": "Visible par moi seul",
   "article.visible": "Visible par les utilisateurs",

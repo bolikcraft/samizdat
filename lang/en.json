@@ -1,7 +1,10 @@
 {
   "article.backlinks": "These articles mention it",
   "article.close": "Make private",
+  "article.delete": "Delete",
+  "article.delete_confirm": "Delete “{0}” from the site? The guest links to it stop working.",
   "article.download": "Download {0}",
+  "article.menu": "Article actions",
   "article.open": "Show to the users",
   "article.private": "Only mine",
   "article.visible": "The users can see it",

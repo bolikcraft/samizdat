@@ -1,7 +1,10 @@
 {
   "article.backlinks": "Zmiňují ji tyto články",
   "article.close": "Skrýt",
+  "article.delete": "Smazat",
+  "article.delete_confirm": "Smazat „{0}“ z webu? Odkazy pro hosty na ni přestanou fungovat.",
   "article.download": "Stáhnout {0}",
+  "article.menu": "Akce s článkem",
   "article.open": "Otevřít uživatelům",
   "article.private": "Jen moje",
   "article.visible": "Uživatelé ji vidí",
