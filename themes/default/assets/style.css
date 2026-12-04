@@ -215,7 +215,9 @@ body {
 
 /* Боковик и меню владельца висят над снимком; без размытия они становятся плотными. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .sidebar, .user-menu ul, main > .share > :not(summary) { background: var(--panel-solid); }
+  .sidebar, .user-menu ul { background: var(--panel-solid); }
+  /* Запасной фон панели стоит раньше её основного правила, поэтому специфичность выше. */
+  .shell main > .share > :not(summary) { background: var(--panel-solid); }
 }
 /* Переключатель дерева нужен только узкому экрану. */
 .nav-switch { display: none; }
