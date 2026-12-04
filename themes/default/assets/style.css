@@ -511,6 +511,8 @@ blockquote { margin: 1.2rem 0; padding-left: 1rem; border-left: 4px solid var(--
     content: "";
     flex: 0 0 auto;
     width: 1rem; height: 1rem;
+    /* Сдвиг на полстроки: центр иконки совпадает с центром прописных букв первой строки. */
+    margin-top: calc((1.3em - 1rem) / 2);
     background: currentColor;
     -webkit-mask: var(--callout-icon) center / contain no-repeat;
     mask: var(--callout-icon) center / contain no-repeat;
