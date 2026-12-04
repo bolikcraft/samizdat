@@ -2,9 +2,9 @@ using Samizdat.Core.Themes;
 
 namespace Samizdat.Core.Tests;
 
-/// Договор между темой и скриптами ядра: класс `article-menu` из layout.html и атрибут
-/// `data-confirm` из формы удаления. Инфраструктуры тестов JavaScript в репозитории нет,
-/// поведение проверяет живой прогон.
+/// Договор между темой и скриптами ядра: класс `article-menu` из layout.html, атрибут
+/// `data-confirm` и окно вопроса `dialog.confirm`. Инфраструктуры тестов JavaScript
+/// в репозитории нет, поведение проверяет живой прогон.
 public class ArticleMenuScriptTests
 {
     static string Script(string name) => new EmbeddedThemeSource("app").ReadText($"assets/{name}")!;
@@ -26,12 +26,16 @@ public class ArticleMenuScriptTests
     }
 
     [Fact]
-    public void Form_with_a_question_asks_before_it_goes()
+    public void Form_with_a_question_opens_the_dialog_before_it_goes()
     {
         var forms = Script("forms.js");
 
-        Assert.Contains("data-confirm", forms);
-        Assert.Matches(@"getAttribute\(""data-confirm""\)[\s\S]{0,80}!window\.confirm\(question\)" +
-            @"[\s\S]{0,60}preventDefault\(\)", forms);
+        Assert.Matches(@"getAttribute\(""data-confirm""\)[\s\S]{0,80}preventDefault\(\)[\s\S]{0,40}ask\(form, question\)", forms);
+        Assert.Contains("getAttribute(\"data-confirm-cancel\")", forms);
+        Assert.Contains("showModal()", forms);
+        // Подтверждение уходит мимо события submit: второго вопроса не будет.
+        Assert.Matches(@"\.confirm-ok""\)\)[\s\S]{0,200}\.submit\(\)", forms);
+        // Системное окно браузера тема не красит.
+        Assert.DoesNotContain("window.confirm", forms);
     }
 }

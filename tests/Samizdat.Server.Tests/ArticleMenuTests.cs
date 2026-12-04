@@ -14,7 +14,7 @@ public class ArticleMenuTests : IDisposable
     readonly string dataRoot = Directory.CreateTempSubdirectory("samizdat-data").FullName;
 
     // {0} — заголовок статьи.
-    const string Confirm = "data-confirm=\"Delete “{0}” from the site? The guest links to it stop working.\"";
+    const string Confirm = "data-confirm=\"Delete “{0}” from the site? The guest links to it stop working.\" data-confirm-cancel=\"Cancel\"";
 
     public ArticleMenuTests(DatabaseFixture database) => this.database = database;
 
