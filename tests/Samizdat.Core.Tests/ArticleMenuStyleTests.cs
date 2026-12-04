@@ -30,6 +30,15 @@ public class ArticleMenuStyleTests
     public void Button_stands_next_to_the_user_menu_at_the_right_edge() =>
         Assert.Matches(@"\.top \.search\s*\{[^}]*margin\s*:\s*0 auto", Style);
 
+    // На узком экране кнопка «⋯» отнимала место у названия сайта: оно сжималось до одной буквы.
+    // Правило лежит внутри медиазапроса и действует только на шапке с меню.
+    [Fact]
+    public void Narrow_screen_keeps_room_for_the_site_title_next_to_the_menu() =>
+        Assert.Matches(
+            @"@media \(max-width: 720px\)(?:(?!@media)[\s\S])*?" +
+            @"\.top:has\(\.article-menu\) \.top-home\s*\{[^}]*min-width\s*:",
+            Style);
+
     // Браузер без backdrop-filter: список меню остаётся плотным, а не прозрачным.
     [Fact]
     public void Menu_has_a_solid_fallback_background_without_blur() =>

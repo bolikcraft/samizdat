@@ -365,6 +365,12 @@ body {
   .nav-switch[open] summary::before { content: "▾ "; }
   .nav-switch:not([open]) + .sidebar-body { display: none; }
   .sidebar-body { position: static; max-height: none; padding: 0 0 0.75rem; }
+  /* Узкий экран: кнопке «⋯» нужно место, и она отнимала его у названия сайта. Владельцу
+     гарантируем название целиком, сжимается поиск. У читателя кнопки нет, его это не касается. */
+  .top:has(.article-menu) { gap: 0.6rem; }
+  .top:has(.article-menu) .top-home { min-width: 6rem; }
+  .top:has(.article-menu) .search { flex: 1 1 0; min-width: 4rem; max-width: 18rem; }
+  .top:has(.article-menu) .search input { width: 100%; }
 }
 
 h1, h2, h3, h4 { font-family: system-ui, sans-serif; line-height: 1.25; }
