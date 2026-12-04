@@ -35,7 +35,7 @@ public class ArticleMenuScriptTests
         Assert.Contains("showModal()", forms);
         // Подтверждение уходит мимо события submit: второго вопроса не будет.
         Assert.Matches(@"\.confirm-ok""\)\)[\s\S]{0,200}\.submit\(\)", forms);
-        // Системное окно браузера тема не красит.
+        // Своё окно есть, системное больше не нужно.
         Assert.DoesNotContain("window.confirm", forms);
     }
 }

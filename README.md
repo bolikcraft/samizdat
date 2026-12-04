@@ -115,14 +115,14 @@ The scripts find these elements in the templates of the theme:
 - `details.article-menu` in `header.top`: the menu of the article for the owner. Put it on each page
   with the tree, and hide it with `hidden` when the page has no article. The soft navigation script
   takes the first `details.article-menu` of the document and replaces it from the new page.
-  `form[data-confirm]`: when you send such a form, the forms script does not send it at once. It
+- `form[data-confirm]`: when you send such a form, the forms script does not send it at once. It
   opens `dialog.confirm` with the text of the attribute as the question. The dialog is in `<body>`.
-  It has `div.confirm-body` with `p.confirm-question`, `div.confirm-actions`,
-  `button.confirm-cancel` and `button.confirm-ok`. The confirm button takes the label of the submit
-  button of the form. `data-confirm-cancel` gives the label of the cancel button. The dialog gets
-  focus on the cancel button. Esc, the cancel button and a click on the dark area close it. The
-  confirm button calls `form.submit()`: the `submit` event does not fire a second time. The theme
-  gives the styles of `dialog.confirm` and its `::backdrop`.
+  It has `p.confirm-question`, `div.confirm-actions`, `button.confirm-cancel` and
+  `button.confirm-ok`. The confirm button takes the label of the submit button of the form.
+  `data-confirm-cancel` gives the label of the cancel button. The dialog gets focus on the cancel
+  button. Esc, the cancel button and a click outside the dialog box close it. The confirm button
+  calls `form.submit()`: the `submit` event does not fire a second time. The theme gives the styles
+  of `dialog.confirm` and its `::backdrop`.
 - `button.copy-link` with `data-url` and `data-copied`: the button that copies a link.
 - `button#sidebar-toggle`: the button that collapses the side column. The script sets `aria-expanded` on it.
 - `button#reading-toggle`: the button of the reading mode. Put it outside `<main>`, because the scripts replace

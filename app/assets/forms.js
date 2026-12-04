@@ -2,7 +2,7 @@
 // ответом приходит она же целиком, из ответа берутся свежие блоки и встают вместо старых.
 // Сервер про это не знает и всегда отвечает редиректом на статью: без скрипта форма уходит
 // обычным POST, и браузер рисует страницу заново.
-// Форма с data-confirm сначала показывает своё окно: системное окно браузера тема не красит.
+// Форма с data-confirm сначала показывает своё окно вопроса.
 (function () {
   var SWAPPED = "form.visibility-form, form.share-form";
 
@@ -83,23 +83,25 @@
   function build() {
     var element = document.createElement("dialog");
     element.className = "confirm";
-    element.setAttribute("aria-labelledby", "confirm-question");
-    element.innerHTML = '<div class="confirm-body">' +
-      '<p class="confirm-question" id="confirm-question"></p>' +
+    element.setAttribute("aria-labelledby", "samizdat-confirm-question");
+    element.innerHTML = '<p class="confirm-question" id="samizdat-confirm-question"></p>' +
       '<div class="confirm-actions">' +
       '<button type="button" class="confirm-cancel"></button>' +
-      '<button type="button" class="confirm-ok"></button></div></div>';
+      '<button type="button" class="confirm-ok"></button></div>';
     document.body.appendChild(element);
 
     element.addEventListener("click", function (event) {
-      // Щелчок по затемнению попадает в само окно, щелчок по панели — внутрь .confirm-body.
-      if (!event.target.closest(".confirm-body")) element.close();
-      else if (event.target.closest(".confirm-cancel")) element.close();
+      if (event.target.closest(".confirm-cancel")) element.close();
       else if (event.target.closest(".confirm-ok")) {
         var form = pending;
         element.close();
         // submit() не вызывает событие submit: второго вопроса не будет.
         if (form) form.submit();
+      } else if (event.target === element) {
+        // Цель щелчка — само окно и по затемнению, и по его полю. Различаем по координатам.
+        var box = element.getBoundingClientRect();
+        if (event.clientX < box.left || event.clientX > box.right ||
+            event.clientY < box.top || event.clientY > box.bottom) element.close();
       }
     });
     return element;
