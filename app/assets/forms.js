@@ -14,6 +14,12 @@
 
   document.addEventListener("submit", function (event) {
     var form = event.target;
+    // Форма с data-confirm сначала задаёт вопрос из атрибута. Отказ — форма не уходит.
+    var question = form.getAttribute("data-confirm");
+    if (question && !window.confirm(question)) {
+      event.preventDefault();
+      return;
+    }
     var button = submitter(form, event.submitter);
     if (button) button.classList.add("is-busy");
 

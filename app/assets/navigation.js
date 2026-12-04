@@ -153,6 +153,7 @@
     document.title = page.title;
     markCurrent(page);
     copySearch(page);
+    swapMenu(page);
     // На узком экране дерево раскрывают переключателем. Обычная загрузка его сворачивает.
     var toggle = document.querySelector(".nav-switch");
     if (toggle) toggle.open = false;
@@ -186,6 +187,16 @@
     var live = document.querySelector(".search input[name=q]");
     var fresh = page.querySelector(".search input[name=q]");
     if (live && fresh) live.value = fresh.value;
+  }
+
+  // Меню действий статьи лежит в шапке, вне <main>: его форма несёт slug открытой статьи.
+  // Берём элемент из новой страницы — он закрыт, поэтому открытое меню закрывается само.
+  // Элемент всегда первый в документе: шапка стоит раньше текста статьи, где бывает свой class.
+  function swapMenu(page) {
+    var live = document.querySelector(".article-menu");
+    var fresh = page.querySelector(".article-menu");
+    if (live && fresh) live.replaceWith(fresh);
+    else if (live) live.remove();
   }
 
   // Картинка без размеров получает высоту только после декодирования, схема — после рисования.
