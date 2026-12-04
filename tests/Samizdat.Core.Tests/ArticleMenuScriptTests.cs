@@ -14,6 +14,13 @@ public class ArticleMenuScriptTests
     {
         var navigation = Script("navigation.js");
 
+        // Тело swap: между ним и функцией ниже других функций нет.
+        var start = navigation.IndexOf("function swap(", StringComparison.Ordinal);
+        var end = navigation.IndexOf("function markCurrent", StringComparison.Ordinal);
+        Assert.True(start >= 0 && end > start);
+        var body = navigation[start..end];
+
+        Assert.Contains("swapMenu(page);", body);
         Assert.Contains("querySelector(\".article-menu\")", navigation);
         Assert.Contains("replaceWith", navigation);
     }
@@ -24,6 +31,7 @@ public class ArticleMenuScriptTests
         var forms = Script("forms.js");
 
         Assert.Contains("data-confirm", forms);
-        Assert.Contains("confirm(", forms);
+        Assert.Matches(@"getAttribute\(""data-confirm""\)[\s\S]{0,80}!window\.confirm\(question\)" +
+            @"[\s\S]{0,60}preventDefault\(\)", forms);
     }
 }
