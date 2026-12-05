@@ -117,21 +117,25 @@ public static class NoteEmbed
         context.CurrentSlug = slug;
         context.AttachmentBase = $"/{slug}/";
         context.Stack.Add(slug);
+        // Плотный элемент списка рисует абзацы без <p>; внутри вставки абзацы остаются абзацами.
+        var implicitParagraph = renderer.ImplicitParagraph;
+        // Блоки пишутся через отдельный писатель: переводы строк вокруг них не нужны внутри div.
+        var outer = renderer.Writer;
+        var inner = new StringWriter();
         try
         {
             ImagePathTransformer.Apply(document, context.AttachmentBase);
             NoteLinkTransformer.Apply(document, slug, context.Articles, embed: true);
 
-            // Блоки пишутся через отдельный писатель: переводы строк вокруг них не нужны внутри div.
-            var outer = renderer.Writer;
-            var inner = new StringWriter();
             renderer.Writer = inner;
+            renderer.ImplicitParagraph = false;
             foreach (var block in blocks) renderer.Render(block);
             renderer.Writer = outer;
             renderer.Write("<div class=\"embed\">").Write(inner.ToString().Trim('\n')).Write("</div>");
         }
         finally
         {
+            renderer.ImplicitParagraph = implicitParagraph;
             context.Stack.RemoveAt(context.Stack.Count - 1);
             context.CurrentSlug = slugBefore;
             context.AttachmentBase = attachmentsBefore;

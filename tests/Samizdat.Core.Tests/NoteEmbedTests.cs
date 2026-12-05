@@ -22,6 +22,15 @@ public class NoteEmbedTests
     }
 
     [Fact]
+    public void Paragraphs_inside_an_embed_in_a_list_item_keep_their_tags()
+    {
+        var html = renderer.Render("- ![[Заметка]]", "s", Notes,
+                                   reader: Articles(("zametka", "первый абзац\n\nвторой абзац")));
+
+        Assert.Contains("<div class=\"embed\"><p>первый абзац</p>\n<p>второй абзац</p></div>", html);
+    }
+
+    [Fact]
     public void Section_embed_stops_at_a_heading_of_the_same_or_a_higher_level()
     {
         const string body = "# Один\n\nтекст один\n\n## Два\n\nтекст два\n\n### Три\n\nтекст три\n\n## Четыре\n\nтекст четыре";
