@@ -158,10 +158,6 @@
         unfolded = true;
       } else if (folded = folded.closest(".is-folded")) {
         var heading = ownerHeading(folded);
-        if (!heading) {
-          folded.classList.remove("is-folded");
-          continue;
-        }
         expand(heading);
         var owner = ids.indexOf(heading.id);
         if (owner !== -1) ids.splice(owner, 1);

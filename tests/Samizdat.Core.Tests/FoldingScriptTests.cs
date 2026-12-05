@@ -106,7 +106,8 @@ public class FoldingScriptTests
         var script = Script("folding.js");
         Assert.NotNull(script);
 
-        Assert.Contains("addEventListener(\"hashchange\"", script);
+        // На document событие не приходит: щелчок по якорю в статье не разворачивал раздел.
+        Assert.Contains("window.addEventListener(\"hashchange\"", script);
         Assert.Contains(".contains(", script);
         Assert.Contains("scrollIntoView", script);
 
