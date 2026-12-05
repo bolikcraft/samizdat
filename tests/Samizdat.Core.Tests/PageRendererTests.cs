@@ -173,6 +173,16 @@ public class PageRendererTests
         Assert.Equal("ru", renderer.Render("page.html", new() { ["lang"] = "ru" }));
     }
 
+    [Fact]
+    public void Folding_script_is_listed_in_the_head_without_defer()
+    {
+        var theme = new FakeTheme(new() { ["layout.html"] = "{{ app_head }}", ["article.html"] = "ok" });
+        var renderer = new PageRenderer(theme);
+
+        Assert.Equal("<script src=\"/_app/layout.js\"></script><script src=\"/_app/folding.js\"></script>",
+            renderer.Render("article.html", new()));
+    }
+
     static Dictionary<string, object?> Chain(int depth)
     {
         Dictionary<string, object?>? child = null;

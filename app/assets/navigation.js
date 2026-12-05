@@ -150,6 +150,8 @@
     // Тогда window.drawDiagrams бывает элементом статьи с id="drawDiagrams".
     var diagrams = typeof window.drawDiagrams === "function" ? window.drawDiagrams() : Promise.resolve();
     if (typeof window.highlightCode === "function") window.highlightCode();
+    // До scrollToStart: свёрнутые разделы меняют высоту, а закрытая врезка скрывает цель.
+    if (typeof window.applyFolding === "function") window.applyFolding();
     var formulas = typeof window.drawFormulas === "function" ? window.drawFormulas() : Promise.resolve();
     shownKey = navigation.currentEntry.key;
     document.title = page.title;
