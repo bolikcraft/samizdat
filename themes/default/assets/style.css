@@ -420,6 +420,12 @@ html:has(dialog.confirm[open]) { overflow: hidden; }
 }
 
 h1, h2, h3, h4 { font-family: system-ui, sans-serif; line-height: 1.25; }
+/* Шаг размеров как в Obsidian. Шрифт h5 и h6 там обычный, не жирный. */
+main article h2 { font-size: 1.5em; }
+main article h3 { font-size: 1.3em; }
+main article h4 { font-size: 1.1em; }
+main article h5 { font-size: 1em; font-weight: 400; }
+main article h6 { font-size: 0.9em; font-weight: 400; }
 p, li { overflow-wrap: break-word; }
 a { color: var(--accent); }
 .date { color: var(--muted); font-size: 0.9rem; }
