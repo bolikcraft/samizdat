@@ -18,6 +18,18 @@ public class TaskStyleTests
         Assert.Matches(@"border:\s*1px solid var\(--muted\)", declarations);
     }
 
+    [Theory]
+    [InlineData("x")]
+    [InlineData("X")]
+    public void Done_task_is_struck_through_and_muted(string symbol)
+    {
+        var declarations = StyleSheet.Rules(
+            $"main article li.task-list-item:has(input[data-task=\"{symbol}\"])");
+
+        Assert.Matches(@"text-decoration:\s*line-through", declarations);
+        Assert.Matches(@"color:\s*var\(--muted\)", declarations);
+    }
+
     [Fact]
     public void Checked_checkbox_is_painted_with_the_accent_and_gets_a_check_mark()
     {

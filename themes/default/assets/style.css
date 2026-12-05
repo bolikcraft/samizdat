@@ -511,6 +511,10 @@ blockquote { margin: 1.2rem 0; padding-left: 1rem; border-left: 4px solid var(--
 a.tag:hover { background: color-mix(in srgb, var(--accent) 20%, transparent); }
 
 main article li.task-list-item { list-style: none; }
+/* Выполненная задача: как в Obsidian, зачёркнута и приглушена. */
+main article li.task-list-item:has(input[data-task="x"]), main article li.task-list-item:has(input[data-task="X"]) {
+  text-decoration: line-through; color: var(--muted);
+}
 main article input[type="checkbox"] {
   appearance: none; width: 1em; height: 1em; margin: 0 0.6em 0 0; position: relative; top: 0.1em;
   vertical-align: middle; border: 1px solid var(--muted); border-radius: 4px;

@@ -1,4 +1,5 @@
 using Markdig;
+using Markdig.Extensions.TaskLists;
 using Markdig.Helpers;
 using Markdig.Parsers;
 using Markdig.Parsers.Inlines;
@@ -9,10 +10,24 @@ using Markdig.Syntax.Inlines;
 
 namespace Samizdat.Core.Rendering;
 
-/// Отметка задачи в начале элемента списка: любой одиночный символ в скобках, кроме пробела, x и X.
+/// Отметка задачи в начале элемента списка: любой одиночный символ в скобках, кроме пробела, x и X
+/// (их разбирает штатный TaskListInlineParser).
 public sealed class TaskMarker : LeafInline
 {
     public char Symbol { get; init; }
+}
+
+/// Штатный TaskListInlineParser с data-task на флажке: Obsidian пишет туда символ отметки, штатный
+/// рендерер пишет только атрибуты объекта, поэтому атрибут кладём на TaskList.
+public sealed class TaskListSymbolInlineParser : TaskListInlineParser
+{
+    public override bool Match(InlineProcessor processor, ref StringSlice slice)
+    {
+        var symbol = slice.PeekChar();
+        if (!base.Match(processor, ref slice)) return false;
+        processor.Inline!.GetAttributes().AddProperty("data-task", symbol.ToString());
+        return true;
+    }
 }
 
 public sealed class TaskMarkerInlineParser : InlineParser
@@ -51,7 +66,10 @@ public sealed class TaskMarkerExtension : IMarkdownExtension
 {
     public void Setup(MarkdownPipelineBuilder pipeline)
     {
-        // Сразу за штатным TaskListInlineParser: тот забирает [ ], [x], [X], остальное — здесь.
+        // Штатный парсер остаётся решать, задача это или текст ([ ], [x], [X]), но добавляет data-task.
+        // Замена действует только там, где штатный парсер уже есть (UseAdvancedExtensions).
+        pipeline.InlineParsers.Replace<TaskListInlineParser>(new TaskListSymbolInlineParser());
+        // Сразу за штатным TaskListInlineParser: остальное — здесь.
         // Перед LinkInlineParser: тот съедает любую [ как разделитель ссылки, и до конца списка
         // парсер не дойдёт.
         pipeline.InlineParsers.InsertBefore<LinkInlineParser>(new TaskMarkerInlineParser());
