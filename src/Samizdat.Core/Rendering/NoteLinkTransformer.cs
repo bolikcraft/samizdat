@@ -28,7 +28,7 @@ public static class NoteLinkTransformer
 
             if (url[0] == '#')
             {
-                // Во вставке такая ссылка должна вести на статью-источник, а не на страницу-хозяина.
+                // Во вставке такая ссылка ведёт на статью-источник, а не на страницу-хозяина.
                 if (Anchor(url) is { } own) link.Url = (embed ? "/" + slug : "") + own;
                 continue;
             }

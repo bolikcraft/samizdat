@@ -3,7 +3,8 @@ using Samizdat.Core.Themes;
 
 namespace Samizdat.Core.Tests;
 
-/// Стили темы без комментариев, объявления правил по селектору и значение переменной — для тестов вида.
+/// Стили темы без комментариев, объявления правил по селектору и значение переменной.
+/// Для тестов вида.
 public static class StyleSheet
 {
     public static string Css => Regex.Replace(

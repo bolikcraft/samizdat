@@ -61,7 +61,8 @@ public static class HtmlCleaner
         var attributes = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
             "align", "allowfullscreen", "alt", "checked", "cite", "class", "color", "colspan", "controls",
-            // data-task — символ отметки задачи ([?], [!]): без него тема не узнает, чем отмечена задача.
+            // data-task — символ отметки задачи ([?], [!]):
+            // без него тема не узнает, чем отмечена задача.
             "data-task", "datetime", "dir", "disabled", "frameborder", "height", "href", "id", "lang", "loop", "muted",
             "open", "poster", "reversed", "rowspan", "scope", "src", "start", "style", "title", "type",
             "width",

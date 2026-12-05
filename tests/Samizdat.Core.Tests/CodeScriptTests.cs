@@ -2,7 +2,8 @@ using Samizdat.Core.Themes;
 
 namespace Samizdat.Core.Tests;
 
-/// Договор подсветки кода: библиотека грузится с сайта по необходимости, мягкий переход зовёт её снова.
+/// Договор подсветки кода: библиотека грузится с сайта по необходимости,
+/// мягкий переход зовёт её снова.
 public class CodeScriptTests
 {
     static string Script(string name) => new EmbeddedThemeSource("app").ReadText($"assets/{name}")!;

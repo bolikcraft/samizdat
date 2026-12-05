@@ -38,7 +38,8 @@ public sealed class TaskMarkerInlineParser : InlineParser
     }
 }
 
-/// Флажок задачи: символ отметки уходит в data-task, отмечен флажок у любого символа, кроме пробела.
+/// Флажок задачи: символ отметки уходит в data-task.
+/// Отмечен флажок у любого символа, кроме пробела.
 public sealed class TaskMarkerRenderer : HtmlObjectRenderer<TaskMarker>
 {
     protected override void Write(HtmlRenderer renderer, TaskMarker marker)
@@ -55,8 +56,9 @@ public sealed class TaskMarkerExtension : IMarkdownExtension
 {
     public void Setup(MarkdownPipelineBuilder pipeline)
     {
-        // Штатный TaskListInlineParser не проверяет позицию: делает флажок из [x] и в середине строки,
-        // и не пишет data-task. Все символы разбирает TaskMarkerInlineParser.
+        // Штатный TaskListInlineParser не проверяет позицию: делает флажок
+        // из [x] и в середине строки, и не пишет data-task.
+        // Все символы разбирает TaskMarkerInlineParser.
         pipeline.InlineParsers.TryRemove<TaskListInlineParser>();
         // Перед LinkInlineParser: тот съедает любую [ как разделитель ссылки, и до конца списка
         // парсер не дойдёт.

@@ -45,7 +45,8 @@ public sealed class WikiLinkRenderer(string currentSlug, IArticleLookup articles
         }
 
         renderer.Write("<a href=\"");
-        // Внутри вставки цель без имени ведёт в статью-источник: без адреса ссылка уйдёт на страницу-хозяина.
+        // Внутри вставки цель без имени ведёт в статью-источник:
+        // без адреса ссылка уйдёт на страницу-хозяина.
         if (name.Length > 0 || (context is not null && CurrentSlug != currentSlug))
             renderer.Write('/').WriteEscapeUrl(slug);
         if (anchor.Length > 0) renderer.WriteEscape(Anchor(anchor));

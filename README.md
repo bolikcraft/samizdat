@@ -148,7 +148,7 @@ the title and the icon. The icons are from Lucide and are in `assets/callout-ico
 A collapsible callout (`> [!note]- Title`) is `details.callout.callout-<type>.is-collapsible`. A
 collapsed callout also has `is-collapsed`. An expanded callout (`+`) has the `open` attribute. The
 title is `summary.callout-title`. When the reader selects the title, the browser adds the `open`
-attribute or removes it. The class `is-collapsed` does not change at that moment.
+attribute or removes it. The class `is-collapsed` does not change.
 
 A task item is `li.task-list-item` with an `input[type=checkbox]`. The input has `data-task` with the
 symbol from the note (`x`, `X`, `?`, `!` and so on). For a task that is not done, the attribute
@@ -355,8 +355,8 @@ does not get the `Secure` flag, and the site does not send HSTS.
 
 If the address of the server starts with `http://` and the host is not a loopback address (`localhost`,
 `127.0.0.0/8` or `::1`), the command line tool shows a warning in each command that connects to the
-server. Without HTTPS, the token and the notes go through the network as plain
-text.
+server. Without HTTPS, the token and the notes go through the network as
+plain text.
 
 The command `reindex` makes the search index again for all the articles. You need it only after
 an update that changes how the text of the notes is read. The update of 2026-12-05 is such an update.

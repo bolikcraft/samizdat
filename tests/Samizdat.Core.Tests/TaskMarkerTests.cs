@@ -63,6 +63,7 @@ public class TaskMarkerTests
     [InlineData("x")]
     [InlineData("X")]
     [InlineData(" ")]
+    [InlineData("?")]
     public void Marker_in_the_middle_of_a_line_stays_text_for_any_symbol(string symbol)
     {
         var html = renderer.Render($"- текст [{symbol}] дальше", "s", NoArticles.Instance);
@@ -105,10 +106,6 @@ public class TaskMarkerTests
         Assert.Contains("[abc]", renderer.Render("- [abc] текст", "s", NoArticles.Instance));
         Assert.Contains("[?]", renderer.Render("[?] текст", "s", NoArticles.Instance));
     }
-
-    [Fact]
-    public void Marker_in_the_middle_of_a_line_stays_text()
-        => Assert.Contains("[?]", renderer.Render("- текст [?] дальше", "s", NoArticles.Instance));
 
     [Fact]
     public void Marker_in_a_nested_item_works()
