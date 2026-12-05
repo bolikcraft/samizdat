@@ -18,7 +18,6 @@ public sealed class ArticleCodeRenderer : CodeBlockRenderer
             return;
         }
         var title = CodeTitle.Parse(fenced.Arguments);
-        var language = string.IsNullOrEmpty(fenced.Info) ? "" : $" class=\"language-{fenced.Info.ToLowerInvariant()}\"";
 
         if (title is not null)
         {
@@ -26,7 +25,14 @@ public sealed class ArticleCodeRenderer : CodeBlockRenderer
             renderer.WriteEscape(title);
             renderer.Write("</div>");
         }
-        renderer.Write($"<pre><code{language}>");
+        renderer.Write("<pre><code");
+        if (!string.IsNullOrEmpty(fenced.Info))
+        {
+            renderer.Write(" class=\"language-");
+            renderer.WriteEscape(fenced.Info.ToLowerInvariant());
+            renderer.Write("\"");
+        }
+        renderer.Write(">");
         renderer.WriteLeafRawLines(block, writeEndOfLines: true, escape: true, softEscape: true);
         renderer.Write("</code></pre>");
         if (title is not null) renderer.Write("</div>");

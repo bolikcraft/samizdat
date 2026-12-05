@@ -1,3 +1,6 @@
+using Markdig;
+using Markdig.Renderers;
+using Markdig.Syntax;
 using Samizdat.Core.Rendering;
 
 namespace Samizdat.Core.Tests;
@@ -31,6 +34,21 @@ public class CodeBlockTests
 
         Assert.DoesNotContain("code-block", html);
         Assert.DoesNotContain("code-title", html);
+    }
+
+    [Fact]
+    public void Quote_in_the_language_name_is_escaped()
+    {
+        // Рендер без чистильщика: до него атрибут тоже обязан быть корректным.
+        using var writer = new StringWriter();
+        var html = new HtmlRenderer(writer);
+        SharedPipeline.Builder().Build().Setup(html);
+        var renderers = html.ObjectRenderers;
+        var fenced = renderers.First(item => item.Accept(html, typeof(FencedCodeBlock)));
+        renderers[renderers.IndexOf(fenced)] = new ArticleCodeRenderer();
+        html.Render(Markdig.Markdown.Parse("```a\"onload=\"x\nx\n```", IndexPipeline.Instance));
+
+        Assert.Contains("<pre><code class=\"language-a&quot;onload=&quot;x\">", writer.ToString());
     }
 
     [Fact]
