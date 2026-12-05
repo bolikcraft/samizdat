@@ -460,7 +460,7 @@ pre code { background: none; padding: 0; }
 .hljs-tag, .hljs-operator { color: var(--code-red); }
 .hljs-regexp, .hljs-strong { color: var(--code-orange); }
 .hljs-comment, .hljs-quote, .hljs-punctuation { color: var(--muted); }
-.code-title { font-family: system-ui; font-size: 0.80rem; color: var(--muted); margin-bottom: 0.3rem; }
+.code-title { font-family: system-ui; font-size: 0.8rem; color: var(--muted); margin-bottom: 0.3rem; }
 .code-block pre { margin-top: 0; }
 /* Схему рисует app/assets/diagrams.js. До рисования и с ошибкой блок выглядит как код по правилу pre,
    от него же overflow-x: широкая схема прокручивается внутри блока. */

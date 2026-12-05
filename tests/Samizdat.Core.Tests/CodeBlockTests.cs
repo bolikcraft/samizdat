@@ -34,6 +34,15 @@ public class CodeBlockTests
     }
 
     [Fact]
+    public void Indented_code_block_stays_plain_code()
+    {
+        var html = Render("    строка с отступом\n    вторая строка");
+
+        Assert.Contains("<pre><code>строка с отступом\nвторая строка\n</code></pre>", html);
+        Assert.DoesNotContain("language-", html);
+    }
+
+    [Fact]
     public void Other_attributes_after_the_language_are_ignored()
         => Assert.DoesNotContain("code-title", Render("```bash linenos=true\nls\n```"));
 

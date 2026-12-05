@@ -69,7 +69,7 @@ public class CodeStyleTests
     {
         var declarations = StyleSheet.Rules(".code-title");
 
-        Assert.Matches(@"font-size:\s*0\.8\drem", declarations);
+        Assert.Matches(@"font-size:\s*0\.8\d?rem", declarations);
         Assert.Matches(@"color:\s*var\(--muted\)", declarations);
     }
 
