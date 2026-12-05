@@ -9,8 +9,12 @@ namespace Samizdat.Core.Rendering;
 /// Превращает цитаты вида "> [!note] Заголовок" в CalloutBlock после разбора документа.
 public static partial class CalloutTransformer
 {
-    [GeneratedRegex(@"^\[!(?<kind>[a-zA-Zа-яА-Я-]+)\]\s*(?<title>.*)$")]
+    [GeneratedRegex(@"^\[!(?<kind>[a-zA-Zа-яА-Я-]+)\](?<fold>[-+])?\s*(?<title>.*)$")]
     private static partial Regex Marker();
+
+    /// <summary>Заголовок врезки без заголовка: имя вида с заглавной буквы.</summary>
+    public static string DefaultTitle(string kind)
+        => kind.Length == 0 ? "" : char.ToUpperInvariant(kind[0]) + kind[1..];
 
     public static void Apply(MarkdownDocument document)
     {
@@ -26,25 +30,27 @@ public static partial class CalloutTransformer
 
         string kind;
         string title;
+        var fold = CalloutFold.None;
 
         if (quote is AlertBlock alert)
         {
             // Markdig сам разбирает "[!type]" без заголовка через встроенное расширение
             // Alerts (входит в UseAdvancedExtensions) и уже вырезал маркер из текста.
             kind = alert.Kind.ToString().ToLowerInvariant();
-            title = kind;
+            title = DefaultTitle(kind);
         }
-        else if (!TryStripMarker(quote, out kind, out title))
+        else if (!TryStripMarker(quote, out kind, out title, out fold))
         {
             return;
         }
 
-        quote.ReplaceBy(new CalloutBlock { Kind = kind, Title = title });
+        quote.ReplaceBy(new CalloutBlock { Kind = kind, Title = title, Fold = fold });
     }
 
-    static bool TryStripMarker(QuoteBlock quote, out string kind, out string title)
+    static bool TryStripMarker(QuoteBlock quote, out string kind, out string title, out CalloutFold fold)
     {
         kind = title = "";
+        fold = CalloutFold.None;
         if (quote.FirstOrDefault() is not ParagraphBlock { Inline: { } inline } paragraph) return false;
 
         // Ссылочный парсер Markdig пытается собрать "[...]" в обычную ссылку, не находит
@@ -62,7 +68,10 @@ public static partial class CalloutTransformer
 
         kind = match.Groups["kind"].Value.ToLowerInvariant();
         var titleText = match.Groups["title"].Value.Trim();
-        title = titleText.Length == 0 ? kind : titleText;
+        title = titleText.Length == 0 ? DefaultTitle(kind) : titleText;
+        // Знак стоит вплотную к скобке: "[!info]-". Через пробел он уже часть заголовка.
+        if (match.Groups["fold"].Value is "-" or "+")
+            fold = match.Groups["fold"].Value == "-" ? CalloutFold.Collapsed : CalloutFold.Expanded;
 
         var node = inline.FirstChild;
         while (node is LiteralInline && node != afterMarker)
