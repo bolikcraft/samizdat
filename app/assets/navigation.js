@@ -150,6 +150,7 @@
     // Тогда window.drawDiagrams бывает элементом статьи с id="drawDiagrams".
     var diagrams = typeof window.drawDiagrams === "function" ? window.drawDiagrams() : Promise.resolve();
     if (typeof window.highlightCode === "function") window.highlightCode();
+    var formulas = typeof window.drawFormulas === "function" ? window.drawFormulas() : Promise.resolve();
     shownKey = navigation.currentEntry.key;
     document.title = page.title;
     markCurrent(page);
@@ -159,7 +160,7 @@
     var toggle = document.querySelector(".nav-switch");
     if (toggle) toggle.open = false;
     // Пока ждём картинки и схемы, читатель мог уйти дальше: тогда прокрутка этой записи уже не нужна.
-    if (saved) return heightsReady(diagrams).then(function () { if (!signal.aborted) restore(saved); });
+    if (saved) return heightsReady(diagrams, formulas).then(function () { if (!signal.aborted) restore(saved); });
     scrollToStart(url);
   }
 
@@ -201,13 +202,14 @@
     else if (live) live.remove();
   }
 
-  // Картинка без размеров получает высоту только после декодирования, схема — после рисования.
-  // До этого высота текста другая, и возвращённая прокрутка встаёт не туда. Ждём, но не дольше полсекунды.
-  function heightsReady(diagrams) {
+  // Картинка без размеров получает высоту только после декодирования, схема — после рисования,
+  // формула — после отрисовки. До этого высота текста другая, и возвращённая прокрутка встаёт не туда.
+  // Ждём, но не дольше полсекунды.
+  function heightsReady(diagrams, formulas) {
     var decoded = Promise.all(Array.from(main.querySelectorAll("img"), function (img) {
       return img.decode().catch(function () {});
     }));
-    return Promise.race([Promise.all([decoded, diagrams]),
+    return Promise.race([Promise.all([decoded, diagrams, formulas]),
                          new Promise(function (done) { setTimeout(done, 500); })]);
   }
 

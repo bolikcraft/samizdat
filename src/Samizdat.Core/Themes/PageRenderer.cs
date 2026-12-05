@@ -20,6 +20,7 @@ public sealed class PageRenderer(IThemeSource theme, Translator? text = null)
         <script src="/_app/lightbox.js" defer></script>
         <script src="/_app/diagrams.js" defer></script>
         <script src="/_app/highlight.js" defer></script>
+        <script src="/_app/formulas.js" defer></script>
         """;
 
     // Без defer намеренно, причина — в начале app/assets/layout.js.
