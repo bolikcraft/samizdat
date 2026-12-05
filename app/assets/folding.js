@@ -37,7 +37,8 @@
     if (target) target.scrollIntoView();
   }
 
-  document.addEventListener("hashchange", followHash);
+  // Событие доходит только до window: document его не получает.
+  window.addEventListener("hashchange", followHash);
   document.addEventListener("DOMContentLoaded", followHash);
 
   function foldable(target) {
