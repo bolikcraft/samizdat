@@ -10,6 +10,10 @@ public sealed class WikiLinkRenderer(string currentSlug, IArticleLookup articles
 {
     readonly string attachmentBase = attachmentBase ?? $"/{currentSlug}/";
 
+    // Якорь на блок ("#^abc123") уже готов, на заголовок пересчитывается из его текста.
+    static string Anchor(string anchor)
+        => anchor.StartsWith("#^", StringComparison.Ordinal) ? anchor : "#" + HeadingId.Slug(anchor[1..]);
+
     protected override void Write(HtmlRenderer renderer, WikiLink link)
     {
         if (link.IsPictureEmbed)
@@ -26,13 +30,18 @@ public sealed class WikiLinkRenderer(string currentSlug, IArticleLookup articles
             return;
         }
 
-        if (articles.Resolve(link.Target) is not { } slug)
+        var (name, anchor) = WikiLinkTarget.Split(link.Target);
+        // Цель без имени ("[[#Раздел]]") — раздел этой же статьи, её адрес не повторяется.
+        var slug = name.Length == 0 ? currentSlug : articles.Resolve(name);
+        if (slug is null)
         {
             renderer.WriteEscape(link.Text);
             return;
         }
 
-        renderer.Write("<a href=\"/").WriteEscapeUrl(slug).Write("\">")
-                .WriteEscape(link.Text).Write("</a>");
+        renderer.Write("<a href=\"");
+        if (name.Length > 0) renderer.Write('/').WriteEscapeUrl(slug);
+        if (anchor.Length > 0) renderer.WriteEscape(Anchor(anchor));
+        renderer.Write("\">").WriteEscape(link.Text).Write("</a>");
     }
 }

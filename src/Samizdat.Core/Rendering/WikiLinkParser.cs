@@ -34,7 +34,7 @@ public sealed class WikiLinkParser : InlineParser
                 slice.NextChar();
                 slice.NextChar();
 
-                var text = content.ToString();
+                var text = content.ToString().Replace("\\|", "|");
                 var bar = text.IndexOf('|');
                 processor.Inline = new WikiLink
                 {

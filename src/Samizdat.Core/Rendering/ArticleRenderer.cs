@@ -22,9 +22,11 @@ public sealed class ArticleRenderer
 
         var document = Markdig.Markdown.Parse(markdown, pipeline);
         if (title is not null && document.FirstOrDefault() is HeadingBlock { Level: 1 } heading
-            && string.Equals(TextOf(heading).Trim(), title.Trim(), StringComparison.Ordinal))
+            && string.Equals(HeadingId.TextOf(heading).Trim(), title.Trim(), StringComparison.Ordinal))
             document.Remove(heading);
         CalloutTransformer.Apply(document);
+        BlockIdTransformer.Apply(document);
+        HeadingIdTransformer.Apply(document);
         ImagePathTransformer.Apply(document, attachments);
 
         using var writer = new StringWriter();
@@ -42,22 +44,5 @@ public sealed class ArticleRenderer
         writer.Flush();
         // Чистится весь html: Markdig режет строчный HTML на отдельные теги, по одному их не проверить.
         return HtmlCleaner.Clean(writer.ToString());
-    }
-
-    /// Текст заголовка без разметки, как его видит читатель.
-    static string TextOf(HeadingBlock heading)
-    {
-        var text = new StringBuilder();
-        foreach (var inline in heading.Inline?.Descendants() ?? [])
-        {
-            switch (inline)
-            {
-                case LiteralInline literal: text.Append(literal.Content.ToString()); break;
-                case CodeInline code: text.Append(code.Content); break;
-                case WikiLink link: text.Append(link.Text); break;
-                case HtmlEntityInline entity: text.Append(entity.Transcoded.ToString()); break;
-            }
-        }
-        return text.ToString();
     }
 }

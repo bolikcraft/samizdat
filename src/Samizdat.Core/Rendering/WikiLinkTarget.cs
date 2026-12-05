@@ -19,6 +19,13 @@ public static class WikiLinkTarget
         return slug is null || slug == name ? [name] : [name, slug];
     }
 
+    /// Имя статьи и якорь: пустой или начинающийся с "#".
+    public static (string Name, string Anchor) Split(string target)
+    {
+        var hash = target.IndexOf('#');
+        return hash < 0 ? (target, "") : (target[..hash], target[hash..]);
+    }
+
     /// Без якоря "#раздел" и без пути папки: ссылка ведёт на статью целиком.
     static string Clean(string target)
     {

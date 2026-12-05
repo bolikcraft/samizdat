@@ -28,6 +28,7 @@ public static class PlainText
         // рендерер пишет сырой html (svg-иконку) в обход EnableHtmlForBlock; "[!note] Заголовок"
         // без трансформации ушёл бы в индекс маркером как есть, буквально со скобками.
         CalloutTransformer.Apply(document);
+        BlockIdTransformer.Apply(document);
 
         using var writer = new StringWriter();
         var renderer = new HtmlRenderer(writer)
