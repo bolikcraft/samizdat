@@ -453,7 +453,10 @@ main article h6[tabindex]:hover::before,
 main article h2[tabindex]:focus-visible::before, main article h3[tabindex]:focus-visible::before,
 main article h4[tabindex]:focus-visible::before, main article h5[tabindex]:focus-visible::before,
 main article h6[tabindex]:focus-visible::before { opacity: 1; }
-main article .is-collapsed[tabindex]::before { transform: rotate(-90deg) scale(0.7); }
+main article .is-collapsed[tabindex]::before {
+  /* Повёрнутый знак ниже на чернила развёрнутого и левее: не касается текста. */
+  transform: rotate(-90deg) translate(-0.075em, -0.0625rem) scale(0.7);
+}
 /* Заметка может нести свой display, поэтому !important. */
 main article .is-folded { display: none !important; }
 p, li { overflow-wrap: break-word; }
