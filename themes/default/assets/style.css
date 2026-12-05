@@ -12,6 +12,8 @@
   /* Цвета типов врезок — значения Obsidian: здесь theme-light, в тёмных палитрах theme-dark. */
   --callout-blue: #086ddd; --callout-cyan: #00bfbc; --callout-green: #08b94e;
   --callout-orange: #ec7500; --callout-red: #e93147; --callout-purple: #7852ee;
+  --code-pink: #c8367c; --code-green: #068237; --code-purple: #7852ee; --code-yellow: #8b6b00;
+  --code-cyan: #007c7a; --code-red: #d42d41; --code-orange: #b15800;
   --panel: rgba(253, 253, 252, 0.86);
   --panel-solid: #fdfdfc;
   --panel-border: rgba(0, 0, 0, 0.10);
@@ -33,6 +35,8 @@
     --danger: #d97a68; --tip: #6fbf94;
     --callout-blue: #027aff; --callout-cyan: #53dfdd; --callout-green: #44cf6e;
     --callout-orange: #e9973f; --callout-red: #fb464c; --callout-purple: #a882ff;
+    --code-pink: #fa99cd; --code-green: #44cf6e; --code-purple: #a882ff; --code-yellow: #e0de71;
+    --code-cyan: #53dfdd; --code-red: #fb464c; --code-orange: #e9973f;
     --panel: rgba(28, 28, 28, 0.86);
     --panel-solid: #1c1c1c;
     --panel-border: rgba(255, 255, 255, 0.12);
@@ -48,6 +52,8 @@
   --danger: #d97a68; --tip: #6fbf94;
   --callout-blue: #027aff; --callout-cyan: #53dfdd; --callout-green: #44cf6e;
   --callout-orange: #e9973f; --callout-red: #fb464c; --callout-purple: #a882ff;
+    --code-pink: #fa99cd; --code-green: #44cf6e; --code-purple: #a882ff; --code-yellow: #e0de71;
+    --code-cyan: #53dfdd; --code-red: #fb464c; --code-orange: #e9973f;
   --panel: rgba(28, 28, 28, 0.86);
   --panel-solid: #1c1c1c;
   --panel-border: rgba(255, 255, 255, 0.12);
@@ -440,15 +446,22 @@ pre {
 code { background: var(--code-bg); padding: 0.1rem 0.3rem; border-radius: 4px; }
 pre code { background: none; padding: 0; }
 
-/* Markdown.ColorCode красит блоки кода инлайновыми стилями своей тёмной VS-схемы
-   (тёмный фон, светлый текст) — не даём своему фону перекрыть их, иначе на светлой
-   схеме получается светлый текст на светлом фоне. */
-div[style] > pre {
-  background: none;
-  margin: 0;
-  border-radius: 0;
-}
-
+/* Цвета лексем — роли Obsidian. Классы ставит highlight.js, см. app/assets/highlight.js.
+   В светлой схеме значения затемнены до контраста 4.5:1 с --code-bg. */
+.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-section, .hljs-link, .hljs-subst,
+.hljs-doctag { color: var(--code-pink); }
+.hljs-string, .hljs-bullet, .hljs-template-tag, .hljs-addition { color: var(--code-green); }
+.hljs-number, .hljs-symbol, .hljs-built_in, .hljs-type, .hljs-class .hljs-title, .hljs-attr,
+.hljs-constant { color: var(--code-purple); }
+.hljs-title.function_, .hljs-function .hljs-title, .hljs-title.class_, .hljs-selector-class,
+.hljs-selector-id { color: var(--code-yellow); }
+.hljs-variable, .hljs-template-variable, .hljs-params, .hljs-property, .hljs-selector-attr,
+.hljs-attribute { color: var(--code-cyan); }
+.hljs-tag, .hljs-operator { color: var(--code-red); }
+.hljs-regexp, .hljs-strong { color: var(--code-orange); }
+.hljs-comment, .hljs-quote, .hljs-punctuation { color: var(--muted); }
+.code-title { font-family: system-ui; font-size: 0.80rem; color: var(--muted); margin-bottom: 0.3rem; }
+.code-block pre { margin-top: 0; }
 /* Схему рисует app/assets/diagrams.js. До рисования и с ошибкой блок выглядит как код по правилу pre,
    от него же overflow-x: широкая схема прокручивается внутри блока. */
 pre.mermaid[data-diagram="done"] {

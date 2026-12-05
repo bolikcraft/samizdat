@@ -1,13 +1,12 @@
 using Markdig;
 using Markdig.Renderers;
 using Markdig.Syntax;
-using Markdown.ColorCode;
 
 namespace Samizdat.Core.Rendering;
 
 public sealed class ArticleRenderer
 {
-    readonly MarkdownPipeline pipeline = SharedPipeline.Builder().UseColorCode().Build();
+    readonly MarkdownPipeline pipeline = SharedPipeline.Builder().Build();
 
     /// slug нужен, чтобы собрать путь к вложениям статьи; attachmentBase его подменяет
     /// (гостевая страница отдаёт вложения через свой маршрут).
@@ -38,8 +37,10 @@ public sealed class ArticleRenderer
         using var writer = new StringWriter();
         var renderer = new HtmlRenderer(writer);
         pipeline.Setup(renderer);
-        // Рендерер кода ищем до вставки своего: MermaidRenderer отдаёт ему все прочие блоки.
-        var code = renderer.ObjectRenderers.First(item => item.Accept(renderer, typeof(FencedCodeBlock)));
+        // Штатный рендерер кода меняется на свой: MermaidRenderer отдаёт ему все прочие блоки.
+        var code = new ArticleCodeRenderer();
+        var renderers = renderer.ObjectRenderers;
+        renderers[renderers.IndexOf(renderers.First(item => item.Accept(renderer, typeof(FencedCodeBlock))))] = code;
         renderer.ObjectRenderers.Insert(0, new MermaidRenderer(diagrams, code));
         renderer.ObjectRenderers.Insert(0, new WikiLinkRenderer(slug, articles, attachments, embeds));
         renderer.ObjectRenderers.Insert(0, new CalloutRenderer());

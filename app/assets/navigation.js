@@ -149,6 +149,7 @@
     // Схемы в новом <main> рисует diagrams.js. Файл мог ещё не загрузиться.
     // Тогда window.drawDiagrams бывает элементом статьи с id="drawDiagrams".
     var diagrams = typeof window.drawDiagrams === "function" ? window.drawDiagrams() : Promise.resolve();
+    if (typeof window.highlightCode === "function") window.highlightCode();
     shownKey = navigation.currentEntry.key;
     document.title = page.title;
     markCurrent(page);

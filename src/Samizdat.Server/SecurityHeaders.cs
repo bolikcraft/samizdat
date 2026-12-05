@@ -4,8 +4,8 @@ namespace Samizdat.Server;
 
 public static class SecurityHeaders
 {
-    /// style-src 'unsafe-inline' нужен теме: фон задаёт блок <style> в layout.html, плитки настроек и
-    /// подсветка кода пишут атрибут style. Картинки, видео и фреймы статьи бывают на чужих сайтах.
+    /// style-src 'unsafe-inline' нужен теме: фон задаёт блок <style> в layout.html, плитки настроек
+    /// и формулы пишут атрибут style. Картинки, видео и фреймы статьи бывают на чужих сайтах.
     public const string PagePolicy =
         "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
         + "img-src 'self' http: https:; media-src 'self' http: https:; frame-src https:; "
