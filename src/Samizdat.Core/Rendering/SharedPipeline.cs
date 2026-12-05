@@ -14,5 +14,6 @@ public static class SharedPipeline
         .UseSoftlineBreakAsHardlineBreak()
         // Только шорткоды вроде :smile: — смайлики вроде :) Obsidian не превращает.
         .UseEmojiAndSmiley(enableSmileys: false)
+        .Use<CommentExtension>()
         .Use<WikiLinkExtension>();
 }

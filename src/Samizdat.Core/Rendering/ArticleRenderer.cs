@@ -35,6 +35,8 @@ public sealed class ArticleRenderer
         renderer.ObjectRenderers.Insert(0, new MermaidRenderer(diagrams, code));
         renderer.ObjectRenderers.Insert(0, new WikiLinkRenderer(slug, articles, attachments));
         renderer.ObjectRenderers.Insert(0, new CalloutRenderer());
+        renderer.ObjectRenderers.Insert(0, new CommentBlockRenderer());
+        renderer.ObjectRenderers.Insert(0, new CommentInlineRenderer());
         renderer.Render(document);
         writer.Flush();
         // Чистится весь html: Markdig режет строчный HTML на отдельные теги, по одному их не проверить.

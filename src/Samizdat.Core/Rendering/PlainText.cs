@@ -37,6 +37,8 @@ public static class PlainText
         IndexPipeline.Instance.Setup(renderer);
         renderer.ObjectRenderers.Insert(0, new WikiLinkPlainRenderer());
         renderer.ObjectRenderers.Insert(0, new CalloutPlainRenderer());
+        renderer.ObjectRenderers.Insert(0, new CommentBlockRenderer());
+        renderer.ObjectRenderers.Insert(0, new CommentInlineRenderer());
         renderer.Render(document);
         writer.Flush();
         return writer.ToString();
