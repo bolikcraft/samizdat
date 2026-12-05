@@ -29,7 +29,12 @@ the people you allow.
   removes the article with its guest links. The note in your vault does not change: `push` publishes
   the article again while the note has `publish: true`.
 - **Pages.** The server makes the HTML on request and keeps it in a cache. It shows wiki links,
-  image embeds, callouts and code with colors.
+  links to sections and blocks, embedded notes, image embeds, callouts, task lists, tags, tables,
+  footnotes and code with colors.
+- **Obsidian syntax.** One line break in a note makes one line break on the page. Comments
+  (`%%…%%`) do not go to the page or to the search index. Code gets its colors in the browser from
+  highlight.js. Formulas are drawn in the browser by KaTeX. Each library loads only on a page that
+  needs it.
 - **Navigation.** The side bar shows the folder tree of your vault, with a filter by title.
 - **Users.** The owner makes the accounts. An article is private, or it is open to all the users
   of the site. A reader sees the titles of the private articles, but not their descriptions or text.
@@ -140,6 +145,24 @@ A callout in a note (`> [!note] Title`) becomes `div.callout.callout-<type>` wit
 the title and the icon. The icons are from Lucide and are in `assets/callout-icons/`. The license is in
 `assets/callout-icons/LICENSE`.
 
+A collapsible callout (`> [!note]- Title`) is `details.callout.callout-<type>.is-collapsible`. A
+collapsed callout also has `is-collapsed`. An expanded callout (`+`) has the `open` attribute. The
+title is `summary.callout-title`.
+
+A task item is `li.task-list-item` with an `input[type=checkbox]`. The input has `data-task` with the
+symbol from the note (`x`, `?`, `!` and so on). A tag is `a.tag`, or `span.tag` on a guest page. An
+embedded note comes in `div.embed`.
+
+A code block with a title (the text `title="app.js"` after the language name) comes in
+`div.code-block` with a `div.code-title` before the `pre`. The `code` element has the class
+`language-<name>` in lower case. The core script `highlight.js` colors it and adds `hljs-*` classes
+to its spans. The theme gives the colors. The library is `app/assets/vendor/highlight.min.js` from
+the npm package `@highlightjs/cdn-assets`, the browser build of highlight.js (BSD-3-Clause).
+
+A formula is `span.math` or `div.math`. The core script `formulas.js` draws it with KaTeX and sets
+`data-formula="done"`, or `data-formula="error"`. The library is in `app/assets/vendor/katex/` from
+the npm package `katex` (MIT). The licenses are next to the files.
+
 The script of the layout buttons sets attributes on `<html>`. The theme uses them in its CSS:
 
 - `data-controls`: the script runs. Show the layout buttons only with this attribute.
@@ -207,7 +230,8 @@ To update, run `deploy/update.sh` again. Before the update, the script writes a 
 to `backups/` and keeps the last 10 dumps. If the database is stopped, the script starts it for the dump.
 Then the script gets the new version, downloads the new image of the database and builds the image of
 the site on new base images. Then it prepares the role `samizdat_app` and gives the database to it.
-Then it waits until the site starts (at most 5 minutes).
+Then it waits until the site starts (at most 5 minutes). The update of 2026-12-05 changes how the
+site reads the text. Run `docker compose run --rm app reindex` one time after it.
 Without an argument, the script updates to `origin/main`. To go to another version, give the script
 a git ref — a commit or a tag: `deploy/update.sh <ref>`. If the update fails, the script shows
 the command that goes back to the previous version.
@@ -328,7 +352,8 @@ If the address of the server starts with `http://` and the host is not a loopbac
 server. Without HTTPS, the token and the notes go through the network as plain text.
 
 The command `reindex` makes the search index again for all the articles. You need it only after
-an update that changes how the text is read.
+an update that changes how the text of the notes is read. The update of 2026-12-05 is such an update.
+Run `reindex` one time after it.
 
 You can also publish from Obsidian itself: the plugin is in the repository
 [samizdat-obsidian](https://github.com/bolikcraft/samizdat-obsidian). It works on a phone, and the
