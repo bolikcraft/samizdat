@@ -1,4 +1,5 @@
 using Markdig.Syntax;
+using Markdig.Syntax.Inlines;
 
 namespace Samizdat.Core.Rendering;
 
@@ -13,9 +14,19 @@ public static class WikiLinks
     // Документ передавайте до CalloutTransformer.Apply — ссылки собираются так же, как при
     // разборе строки с нуля (тот тоже не трансформирует коллауты).
     public static IReadOnlyList<string> Targets(MarkdownDocument document)
-        => document
-            .Descendants<WikiLink>()
-            .Where(link => !link.IsPictureEmbed)
-            .Select(link => link.Target)
-            .ToList();
+        {
+            var targets = document
+                .Descendants<WikiLink>()
+                .Where(link => !link.IsPictureEmbed)
+                .Select(link => link.Target)
+                .ToList();
+
+            // Адрес "%20" раскодируется так же, как в NoteLinkTransformer.Apply.
+            targets.AddRange(document.Descendants<LinkInline>()
+                .Where(link => !link.IsImage)
+                .Select(link => NoteLinkTransformer.Target(link.Url))
+                .OfType<string>()
+                .Select(Uri.UnescapeDataString));
+            return targets;
+        }
 }

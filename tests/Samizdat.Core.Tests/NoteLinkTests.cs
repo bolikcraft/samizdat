@@ -15,7 +15,7 @@ public class NoteLinkTests
 
     [Fact]
     public void Link_with_a_folder_and_an_anchor_points_to_the_section()
-        => Assert.Contains("<a href=\"/zametka#раздел\">", renderer.Render("[текст](папка/Заметка.md#Раздел)", "s", Notes));
+        => Assert.Contains("<a href=\"/zametka#%D1%80%D0%B0%D0%B7%D0%B4%D0%B5%D0%BB\">", renderer.Render("[текст](папка/Заметка.md#Раздел)", "s", Notes));
 
     [Fact]
     public void Encoded_space_in_the_path_is_decoded()
@@ -23,15 +23,15 @@ public class NoteLinkTests
 
     [Fact]
     public void Markdown_link_to_a_heading_gets_the_same_id_as_the_heading()
-        => Assert.Contains("<a href=\"#привет-мир\">", renderer.Render("## Привет мир\n\n[к разделу](#Привет%20мир)", "s", Notes));
+        => Assert.Contains("<a href=\"#%D0%BF%D1%80%D0%B8%D0%B2%D0%B5%D1%82-%D0%BC%D0%B8%D1%80\">", renderer.Render("## Привет мир\n\n[к разделу](#Привет%20мир)", "s", Notes));
 
     [Fact]
     public void Markdown_link_to_a_missing_heading_stays_a_link()
-        => Assert.Contains("<a href=\"#нет-такого-раздела\">", renderer.Render("[текст](#Нет такого раздела)", "s", Notes));
+        => Assert.Contains("<a href=\"#%D0%BD%D0%B5%D1%82-%D1%82%D0%B0%D0%BA%D0%BE%D0%B3%D0%BE-%D1%80%D0%B0%D0%B7%D0%B4%D0%B5%D0%BB%D0%B0\">", renderer.Render("[текст](#Нет%20такого%20раздела)", "s", Notes));
 
     [Fact]
     public void Link_to_the_same_article_has_no_article_prefix()
-        => Assert.Contains("<a href=\"#раздел\">", renderer.Render("[текст](Заметка.md#Раздел)", "zametka", Notes));
+        => Assert.Contains("<a href=\"#%D1%80%D0%B0%D0%B7%D0%B4%D0%B5%D0%BB\">", renderer.Render("[текст](Заметка.md#Раздел)", "zametka", Notes));
 
     [Fact]
     public void Link_to_a_note_that_is_not_on_the_server_stays_plain_text()

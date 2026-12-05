@@ -26,6 +26,7 @@ public sealed class ArticleRenderer
         BlockIdTransformer.Apply(document);
         HeadingIdTransformer.Apply(document);
         ImagePathTransformer.Apply(document, attachments);
+        NoteLinkTransformer.Apply(document, slug, articles);
 
         using var writer = new StringWriter();
         var renderer = new HtmlRenderer(writer);

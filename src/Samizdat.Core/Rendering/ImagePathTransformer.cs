@@ -1,3 +1,4 @@
+using Markdig.Renderers.Html;
 using Markdig.Syntax;
 using Markdig.Syntax.Inlines;
 
@@ -12,16 +13,29 @@ public static class ImagePathTransformer
         foreach (var image in document.Descendants<LinkInline>().ToList())
         {
             if (!image.IsImage) continue;
-            if (image.Url is not { Length: > 0 } url) continue;
-            if (url.StartsWith('/') || HasScheme(url)) continue;
 
-            // Вложения лежат в папке статьи плоско, поэтому от адреса берётся только имя файла.
-            image.Url = attachmentBase + Path.GetFileName(url);
+            if (image.Url is { Length: > 0 } url && !url.StartsWith('/') && !HasScheme(url))
+            {
+                // Вложения лежат в папке статьи плоско, поэтому от адреса берётся только имя файла.
+                image.Url = attachmentBase + Path.GetFileName(url);
+            }
+
+            // Подпись — текст детей ссылки: Label у обычной ссылки "[текст](адрес)" пуст.
+            var caption = string.Concat(image.Descendants<LiteralInline>().Select(item => item.Content.ToString()));
+            var (alt, width, height) = EmbedSize.Parse(caption);
+            if (width is null && height is null) continue;
+
+            // Alt рендер пишет из детей ссылки, поэтому заменяются дети, а не подпись.
+            var text = alt ?? Path.GetFileNameWithoutExtension(image.Url);
+            while (image.FirstChild is { } child) child.Remove();
+            image.AppendChild(new LiteralInline(text ?? ""));
+            if (width is not null) image.GetAttributes().AddProperty("width", width);
+            if (height is not null) image.GetAttributes().AddProperty("height", height);
         }
     }
 
     /// Схема по RFC 3986: буква, дальше буквы, цифры и "+-.", и всё это до двоеточия.
-    static bool HasScheme(string url)
+    internal static bool HasScheme(string url)
     {
         var colon = url.IndexOf(':');
         if (colon <= 0 || !char.IsAsciiLetter(url[0])) return false;

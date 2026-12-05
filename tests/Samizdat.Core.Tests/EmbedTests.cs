@@ -178,6 +178,16 @@ public class EmbedTests
     [Fact]
     public void Markdown_image_without_a_caption_gets_the_file_name_as_alt()
         => Assert.Contains("alt=\"shema\"", renderer.Render("![|100](shema.png)", "statya", NoArticles.Instance));
+
+    [Fact]
+    public void External_markdown_image_gets_its_size_and_keeps_its_address()
+    {
+        var html = renderer.Render("![схема|128](https://example.com/x.png)", "statya", NoArticles.Instance);
+
+        Assert.Contains("src=\"https://example.com/x.png\"", html);
+        Assert.Contains("width=\"128\"", html);
+        Assert.Contains("alt=\"схема\"", html);
+    }
     [Theory]
     [InlineData("0")]
     [InlineData("300x0")]
