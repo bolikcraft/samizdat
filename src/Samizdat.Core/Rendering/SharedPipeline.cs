@@ -10,5 +10,9 @@ public static class SharedPipeline
 {
     public static MarkdownPipelineBuilder Builder() => new MarkdownPipelineBuilder()
         .UseAdvancedExtensions()
+        // Как в Obsidian: одиночный перевод строки — новая строка, а не пробел.
+        .UseSoftlineBreakAsHardlineBreak()
+        // Только шорткоды вроде :smile: — смайлики вроде :) Obsidian не превращает.
+        .UseEmojiAndSmiley(enableSmileys: false)
         .Use<WikiLinkExtension>();
 }
