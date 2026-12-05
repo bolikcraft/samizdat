@@ -14,7 +14,7 @@ public static partial class CalloutTransformer
 
     /// <summary>Заголовок врезки без заголовка: имя вида с заглавной буквы.</summary>
     public static string DefaultTitle(string kind)
-        => kind.Length == 0 ? "" : char.ToUpperInvariant(kind[0]) + kind[1..];
+        => char.ToUpperInvariant(kind[0]) + kind[1..];
 
     public static void Apply(MarkdownDocument document)
     {
