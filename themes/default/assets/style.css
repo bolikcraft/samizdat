@@ -522,6 +522,26 @@ main article input[type="checkbox"]:checked::after {
   mask: url("/assets/callout-icons/check.svg") center / 70% no-repeat;
 }
 
+main article kbd {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.9rem;
+  background: var(--code-bg); border-radius: 4px; padding: 0.1em 0.25em;
+}
+main article hr { border: none; border-top: 2px solid var(--line); margin: 2rem 0; }
+main article .footnotes {
+  margin: 2rem 0 0; padding-top: 0.6rem; border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--muted);
+}
+main article iframe { max-width: 100%; border: 0; }
+main article iframe[src*="youtube"] { width: 100%; aspect-ratio: 16 / 9; height: auto; }
+main article details { margin: 1.2rem 0; }
+main article figure { margin: 1.2rem 0; }
+main article figcaption { margin-top: 0.4rem; font-size: 0.9rem; color: var(--muted); }
+main article dl { margin: 1.2rem 0; }
+main article dd { margin-left: 1.5rem; }
+main article sup, main article sub { line-height: 0; }
+main article abbr[title] { text-decoration: underline dotted; }
+main article samp { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.9rem; }
+
 /* Врезки — как в Obsidian (app.css 1.15.1): без рамки и полосы, подложка — 10 % цвета типа, заголовок
    цветом типа с иконкой. Тип без своего правила и неизвестный тип получают синий, как там.
    Цвета типов лежат в палитрах выше, иконки — Lucide из комплекта Obsidian. */

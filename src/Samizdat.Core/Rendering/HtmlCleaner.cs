@@ -49,7 +49,8 @@ public static class HtmlCleaner
     {
         var tags = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
-            "a", "abbr", "audio", "b", "blockquote", "br", "caption", "cite", "code", "col", "colgroup",
+            "a", "abbr", "audio", "b", "blockquote", "br", "caption", "center", "cite", "code", "col",
+            "colgroup",
             "dd", "del", "details", "dfn", "div", "dl", "dt", "em", "figcaption", "figure", "font",
             "h1", "h2", "h3", "h4", "h5", "h6", "hr", "i", "iframe", "img", "input", "ins", "kbd", "li",
             "mark", "ol", "p", "pre", "q", "s", "samp", "small", "source", "span", "strong", "sub",
