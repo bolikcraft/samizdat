@@ -28,7 +28,8 @@ public static class NoteLinkTransformer
 
             if (url[0] == '#')
             {
-                if (Anchor(url) is { } own) link.Url = own;
+                // Во вставке такая ссылка должна вести на статью-источник, а не на страницу-хозяина.
+                if (Anchor(url) is { } own) link.Url = (embed ? "/" + slug : "") + own;
                 continue;
             }
 
@@ -42,9 +43,10 @@ public static class NoteLinkTransformer
                 continue;
             }
 
-            var anchor = url.IndexOf('#') < 0 ? "" : Anchor(url);
+            var hasAnchor = url.IndexOf('#') >= 0;
+            var anchor = hasAnchor ? Anchor(url) : "";
             if (anchor is null) continue;
-            link.Url = (article == slug && !embed ? "" : "/" + article) + anchor;
+            link.Url = (hasAnchor && article == slug && !embed ? "" : "/" + article) + anchor;
         }
     }
 

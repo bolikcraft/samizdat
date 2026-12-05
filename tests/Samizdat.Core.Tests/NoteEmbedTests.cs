@@ -72,6 +72,28 @@ public class NoteEmbedTests
         Assert.Contains("src=\"/zametka/kartinka.png\"", html);
     }
 
+    [Theory]
+    [InlineData("![[Заметка]]", "## Раздел\n\n[к разделу](#Раздел)", "/zametka#%D1%80%D0%B0%D0%B7%D0%B4%D0%B5%D0%BB")]
+    [InlineData("![[Заметка#Раздел]]", "## Раздел\n\n[к разделу](#Раздел)", "/zametka#%D1%80%D0%B0%D0%B7%D0%B4%D0%B5%D0%BB")]
+    [InlineData("![[Заметка]]", "[к блоку](#^abc)", "/zametka#%5Eabc")]
+    public void Markdown_link_with_an_anchor_inside_an_embed_points_to_the_source_article(
+        string embed, string body, string href)
+    {
+        var html = renderer.Render(embed, "s", Notes, reader: Articles(("zametka", body)));
+
+        Assert.Contains($"<a href=\"{href}\">", html);
+    }
+
+    [Fact]
+    public void Embed_inside_an_embed_shows_the_text_of_the_innermost_note()
+    {
+        var html = renderer.Render("![[B]]", "a", new FakeArticles(("B", "b"), ("C", "c")),
+                                   reader: Articles(("a", "![[B]]"), ("b", "текст B\n\n![[C]]"), ("c", "текст C")));
+
+        Assert.Equal("<div class=\"embed\"><p>текст B</p><div class=\"embed\"><p>текст C</p></div></div>",
+            Regex.Match(html, "(?s)<div class=\"embed\">.*</div>").Value.Replace("\n", ""));
+    }
+
     [Fact]
     public void Tag_inside_a_link_text_stays_text_inside_an_embed()
     {

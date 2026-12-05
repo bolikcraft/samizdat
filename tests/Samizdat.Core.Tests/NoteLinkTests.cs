@@ -30,8 +30,12 @@ public class NoteLinkTests
         => Assert.Contains("<a href=\"#%D0%BD%D0%B5%D1%82-%D1%82%D0%B0%D0%BA%D0%BE%D0%B3%D0%BE-%D1%80%D0%B0%D0%B7%D0%B4%D0%B5%D0%BB%D0%B0\">", renderer.Render("[текст](#Нет%20такого%20раздела)", "s", Notes));
 
     [Fact]
-    public void Link_to_the_same_article_has_no_article_prefix()
+    public void Link_to_the_same_article_with_an_anchor_has_no_article_prefix()
         => Assert.Contains("<a href=\"#%D1%80%D0%B0%D0%B7%D0%B4%D0%B5%D0%BB\">", renderer.Render("[текст](Заметка.md#Раздел)", "zametka", Notes));
+
+    [Fact]
+    public void Link_to_the_same_article_without_an_anchor_keeps_the_article_address()
+        => Assert.Contains("<a href=\"/zametka\">", renderer.Render("[см](Заметка.md)", "zametka", Notes));
 
     [Fact]
     public void Link_to_a_note_that_is_not_on_the_server_stays_plain_text()
