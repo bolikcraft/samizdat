@@ -1,4 +1,3 @@
-using Markdig.Extensions.TaskLists;
 using Markdig.Renderers;
 using Markdig.Renderers.Html;
 using Markdig.Syntax;
@@ -42,7 +41,6 @@ public static class PlainText
         renderer.ObjectRenderers.Insert(0, new CommentBlockRenderer());
         renderer.ObjectRenderers.Insert(0, new CommentInlineRenderer());
         renderer.ObjectRenderers.Insert(0, new TaskMarkerPlainRenderer());
-        renderer.ObjectRenderers.Insert(0, new TaskListPlainRenderer());
         renderer.ObjectRenderers.Insert(0, new TagPlainRenderer());
         renderer.Render(document);
         writer.Flush();
@@ -64,11 +62,6 @@ public static class PlainText
     sealed class TaskMarkerPlainRenderer : HtmlObjectRenderer<TaskMarker>
     {
         protected override void Write(HtmlRenderer renderer, TaskMarker marker) { }
-    }
-
-    sealed class TaskListPlainRenderer : HtmlObjectRenderer<TaskList>
-    {
-        protected override void Write(HtmlRenderer renderer, TaskList task) { }
     }
 
     sealed class TagPlainRenderer : HtmlObjectRenderer<TagInline>

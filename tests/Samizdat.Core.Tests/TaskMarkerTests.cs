@@ -12,6 +12,8 @@ public class TaskMarkerTests
     [InlineData("!")]
     [InlineData("-")]
     [InlineData("/")]
+    [InlineData("x")]
+    [InlineData("X")]
     [InlineData("i")]
     [InlineData("I")]
     [InlineData("b")]
@@ -47,28 +49,45 @@ public class TaskMarkerTests
         Assert.Contains("checked", renderer.Render("- [X] текст", "s", NoArticles.Instance));
     }
 
-    [Theory]
-    [InlineData(" ")]
-    [InlineData("x")]
-    [InlineData("X")]
-    public void Stock_task_symbols_carry_their_symbol_in_data_task(string symbol)
+    [Fact]
+    public void Empty_task_is_not_checked_and_keeps_the_space_in_data_task()
     {
-        var html = renderer.Render($"- [{symbol}] текст", "s", NoArticles.Instance);
+        var html = renderer.Render("- [ ] текст", "s", NoArticles.Instance);
 
-        Assert.Contains($"data-task=\"{symbol}\"", html);
-        Assert.Equal(symbol != " ", html.Contains("checked"));
+        Assert.Contains("data-task=\" \"", html);
+        Assert.DoesNotContain("checked", html);
         Assert.Contains("class=\"task-list-item\"", html);
     }
 
-    [Fact]
-    public void X_in_the_middle_of_a_line_still_makes_a_checkbox_as_before()
+    [Theory]
+    [InlineData("x")]
+    [InlineData("X")]
+    [InlineData(" ")]
+    public void Marker_in_the_middle_of_a_line_stays_text_for_any_symbol(string symbol)
     {
-        var html = renderer.Render("- текст [x] дальше", "s", NoArticles.Instance);
+        var html = renderer.Render($"- текст [{symbol}] дальше", "s", NoArticles.Instance);
 
-        Assert.Contains("текст <input data-task=\"x\" disabled=\"disabled\" type=\"checkbox\" checked=\"checked\">",
-            html);
-        Assert.Contains("checked=\"checked\"> дальше", html);
-        Assert.Contains("class=\"task-list-item\"", html);
+        Assert.Contains($"[{symbol}] дальше", html);
+        Assert.DoesNotContain("checkbox", html);
+    }
+
+    [Theory]
+    [InlineData("x")]
+    [InlineData("?")]
+    public void Task_list_gets_the_class_of_a_task_list(string symbol)
+    {
+        var html = renderer.Render($"- [{symbol}] текст", "s", NoArticles.Instance);
+
+        Assert.Contains("class=\"contains-task-list\"", html);
+    }
+
+    [Fact]
+    public void Heading_inside_a_list_item_stays_text()
+    {
+        var html = renderer.Render("- # [x] Заголовок", "s", NoArticles.Instance);
+
+        Assert.Contains("[x]", html);
+        Assert.DoesNotContain("checkbox", html);
     }
 
     [Fact]
