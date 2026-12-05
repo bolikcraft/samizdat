@@ -147,11 +147,13 @@ the title and the icon. The icons are from Lucide and are in `assets/callout-ico
 
 A collapsible callout (`> [!note]- Title`) is `details.callout.callout-<type>.is-collapsible`. A
 collapsed callout also has `is-collapsed`. An expanded callout (`+`) has the `open` attribute. The
-title is `summary.callout-title`.
+title is `summary.callout-title`. When the reader selects the title, the browser adds the `open`
+attribute or removes it. The class `is-collapsed` does not change at that moment.
 
 A task item is `li.task-list-item` with an `input[type=checkbox]`. The input has `data-task` with the
-symbol from the note (`x`, `?`, `!` and so on). A tag is `a.tag`, or `span.tag` on a guest page. An
-embedded note comes in `div.embed`.
+symbol from the note (`x`, `X`, `?`, `!` and so on). For a task that is not done, the attribute
+contains a space. A tag is `a.tag`, or `span.tag` on a guest page.
+An embedded note comes in `div.embed`.
 
 A code block with a title (the text `title="app.js"` after the language name) comes in
 `div.code-block` with a `div.code-title` before the `pre`. The `code` element has the class
@@ -162,6 +164,10 @@ the npm package `@highlightjs/cdn-assets`, the browser build of highlight.js (BS
 A formula is `span.math` or `div.math`. The core script `formulas.js` draws it with KaTeX and sets
 `data-formula="done"`, or `data-formula="error"`. The library is in `app/assets/vendor/katex/` from
 the npm package `katex` (MIT). The licenses are next to the files.
+
+The two libraries have fixed versions. highlight.js is 11.12.0, the file is
+`app/assets/vendor/highlight.min.js`. KaTeX is 0.19.1, the file is
+`app/assets/vendor/katex/katex.min.js`.
 
 The script of the layout buttons sets attributes on `<html>`. The theme uses them in its CSS:
 
@@ -349,7 +355,8 @@ does not get the `Secure` flag, and the site does not send HSTS.
 
 If the address of the server starts with `http://` and the host is not a loopback address (`localhost`,
 `127.0.0.0/8` or `::1`), the command line tool shows a warning in each command that connects to the
-server. Without HTTPS, the token and the notes go through the network as plain text.
+server. Without HTTPS, the token and the notes go through the network as plain
+text.
 
 The command `reindex` makes the search index again for all the articles. You need it only after
 an update that changes how the text of the notes is read. The update of 2026-12-05 is such an update.
