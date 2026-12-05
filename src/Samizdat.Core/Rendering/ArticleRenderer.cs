@@ -22,6 +22,7 @@ public sealed class ArticleRenderer
         if (title is not null && document.FirstOrDefault() is HeadingBlock { Level: 1 } heading
             && string.Equals(HeadingId.TextOf(heading).Trim(), title.Trim(), StringComparison.Ordinal))
             document.Remove(heading);
+        TagCleanup.RemoveTagsInsideLinks(document);
         EmbedContext? embeds = reader is null ? null : new EmbedContext(pipeline, articles, reader)
         {
             CurrentSlug = slug,
@@ -47,6 +48,7 @@ public sealed class ArticleRenderer
         renderer.ObjectRenderers.Insert(0, new CommentBlockRenderer());
         renderer.ObjectRenderers.Insert(0, new CommentInlineRenderer());
         renderer.ObjectRenderers.Insert(0, new TaskMarkerRenderer());
+        renderer.ObjectRenderers.Insert(0, new TagRenderer(linked: articles is not NoArticles));
         if (embeds is not null) renderer.ObjectRenderers.Insert(0, new EmbedBlockRenderer(embeds));
         renderer.Render(document);
         writer.Flush();

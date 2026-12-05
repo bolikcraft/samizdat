@@ -502,6 +502,14 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
 
 blockquote { margin: 1.2rem 0; padding-left: 1rem; border-left: 4px solid var(--line); color: var(--muted); }
 
+.tag {
+  display: inline-block; padding: 0.1em 0.6em; border-radius: 2em;
+  font-family: system-ui, sans-serif; font-size: 0.85rem;
+  color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent);
+  text-decoration: none;
+}
+a.tag:hover { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+
 main article li.task-list-item { list-style: none; }
 main article input[type="checkbox"] {
   appearance: none; width: 1em; height: 1em; margin: 0 0.6em 0 0; position: relative; top: 0.1em;

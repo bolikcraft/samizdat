@@ -14,5 +14,6 @@ public static class SharedPipeline
         .UseEmojiAndSmiley(enableSmileys: false)
         .Use<CommentExtension>()
         .Use<TaskMarkerExtension>()
-        .Use<WikiLinkExtension>();
+        .Use<WikiLinkExtension>()
+        .Use<TagExtension>();
 }
