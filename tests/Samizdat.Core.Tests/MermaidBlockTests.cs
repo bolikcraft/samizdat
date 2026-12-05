@@ -14,7 +14,6 @@ public class MermaidBlockTests
         var html = Render("```mermaid\nflowchart LR\n  A[\"a < b & c\"] --> B\n```", diagrams: true);
 
         Assert.Contains("<pre class=\"mermaid\">flowchart LR\n  A[\"a &lt; b &amp; c\"] --&gt; B\n</pre>", html);
-        // Подсветки ColorCode у схемы нет.
         Assert.DoesNotContain("<span", html);
         Assert.DoesNotContain("<code", html);
     }
@@ -37,7 +36,8 @@ public class MermaidBlockTests
     {
         var html = Render("```csharp\nvar x = 1;\n```\n\n```foo\nplain\n```", diagrams: true);
 
-        Assert.Contains("<span", html);
+        Assert.DoesNotContain("<span", html);
+        Assert.Contains("<pre><code class=\"language-csharp\">", html);
         Assert.Contains("<pre><code class=\"language-foo\">plain", html);
     }
 

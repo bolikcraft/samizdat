@@ -147,6 +147,37 @@ public class EmbedTests
         Assert.Contains("""<img src="/statya/shema.png" alt="shema">""", html);
     }
 
+    [Fact]
+    public void Escaped_pipe_in_a_table_cell_stays_a_size()
+    {
+        var html = renderer.Render("| Картинка |\n| - |\n| ![[shema.png\\|32]] |", "statya", NoArticles.Instance);
+
+        Assert.Contains("<img src=\"/statya/shema.png\" alt=\"shema\" width=\"32\">", html);
+    }
+    [Fact]
+    public void Markdown_image_size_becomes_width()
+    {
+        var html = renderer.Render("![схема|128](shema.png)", "statya", NoArticles.Instance);
+
+        Assert.Contains("src=\"/statya/shema.png\"", html);
+        Assert.Contains("alt=\"схема\"", html);
+        Assert.Contains("width=\"128\"", html);
+        Assert.DoesNotContain("|128", html);
+    }
+
+    [Fact]
+    public void Markdown_image_width_and_height_become_attributes()
+    {
+        var html = renderer.Render("![схема|100x200](shema.png)", "statya", NoArticles.Instance);
+
+        Assert.Contains("width=\"100\"", html);
+        Assert.Contains("height=\"200\"", html);
+        Assert.Contains("alt=\"схема\"", html);
+    }
+
+    [Fact]
+    public void Markdown_image_without_a_caption_gets_the_file_name_as_alt()
+        => Assert.Contains("alt=\"shema\"", renderer.Render("![|100](shema.png)", "statya", NoArticles.Instance));
     [Theory]
     [InlineData("0")]
     [InlineData("300x0")]

@@ -40,10 +40,11 @@ public class ArticleRendererTests
         => Assert.Contains("type=\"checkbox\"", renderer.Render("- [x] готово", "s", NoArticles.Instance));
 
     [Fact]
-    public void Highlights_code_blocks()
+    public void Code_block_keeps_its_language_class_and_has_no_inline_colors()
     {
         var html = renderer.Render("```csharp\nvar x = 1;\n```", "s", NoArticles.Instance);
 
-        Assert.Contains("<span", html);
+        Assert.Contains("<pre><code class=\"language-csharp\">var x = 1;\n</code></pre>", html);
+        Assert.DoesNotContain("<span", html);
     }
 }

@@ -292,6 +292,20 @@ public class BacklinkTests(DatabaseFixture database) : IDisposable
         Assert.Single(Regex.Matches(section, "Дом"));
     }
 
+    [Fact]
+    public async Task Markdown_link_to_a_note_also_counts_as_a_mention()
+    {
+        database.ResetDatabase();
+        using var factory = CreateFactory();
+        var api = TestPublisher.ClientWithToken(factory);
+        (await TestPublisher.Push(api, "proxmox", "---\ntitle: Proxmox\n---\n\nтекст")).EnsureSuccessStatusCode();
+        (await TestPublisher.Push(api, "dom", "---\ntitle: Дом\n---\n\nстоит [Proxmox](Proxmox.md)")).EnsureSuccessStatusCode();
+
+        var client = await TestLogin.AsOwner(factory);
+        var html = await client.GetStringAsync("/proxmox");
+
+        Assert.Contains("href=\"/dom\"", BacklinksSection(html));
+    }
     // Заголовок статьи-источника есть ещё и в дереве навигации — искать нужно строго в блоке.
     static string BacklinksSection(string html)
     {

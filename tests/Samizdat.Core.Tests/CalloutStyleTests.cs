@@ -106,6 +106,13 @@ public class CalloutStyleTests
         foreach (var (variable, light, dark) in TypeColors)
             Assert.Matches($@"{Regex.Escape(variable)}:\s*{Regex.Escape(scheme == "Light" ? light : dark)};", palette);
     }
+    [Fact]
+    public void Collapsible_title_has_no_list_marker_and_gets_a_chevron()
+    {
+        Assert.Matches(@"list-style:\s*none", Rules(".callout summary.callout-title"));
+        Assert.Matches(@"mask:\s*var\(--icon-chevron\)", Rules(".callout summary.callout-title::after"));
+        Assert.Matches(@"transform:\s*rotate\(90deg\)", Rules(".callout[open] summary.callout-title::after"));
+    }
 
     // Иконки — файлы темы: страница запрещает картинки data: (ThemeImagePolicyTests), и на каждую
     // переменную должен лежать свой файл. Нет файла — браузер оставляет пустое место вместо иконки.

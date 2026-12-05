@@ -19,6 +19,10 @@ public class MarkdownPipelinesTests
 
         > [!note] Заголовок коллаута
         > в коллауте есть [[proxmox|мой сервер]]
+
+        метка #тег и %%скрытый комментарий%%
+
+        - [?] вопрос
         """;
 
     [Fact]
@@ -46,5 +50,16 @@ public class MarkdownPipelinesTests
         // Вики-ссылка: подпись видна и в <a>, и как обычный текст.
         Assert.Contains("мой сервер", html);
         Assert.Contains("мой сервер", text);
+
+        // Тег и комментарий: тег виден обеим сторонам, комментарий — ни одной.
+        Assert.Contains("class=\"tag\"", html);
+        Assert.Contains("#тег", text);
+        Assert.DoesNotContain("скрытый комментарий", html);
+        Assert.DoesNotContain("скрытый комментарий", text);
+
+        // Отметка задачи с любым символом.
+        Assert.Contains("data-task=\"?\"", html);
+        Assert.Contains("вопрос", text);
+        Assert.DoesNotContain("[?]", text);
     }
 }

@@ -32,7 +32,7 @@ public class CalloutTests
     {
         var html = Render("> [!tip]\n> текст\n");
 
-        Assert.Contains("<div class=\"callout-title\">tip</div>", html);
+        Assert.Contains("<div class=\"callout-title\">Tip</div>", html);
     }
 
     [Fact]
@@ -79,4 +79,31 @@ public class CalloutTests
         Assert.Contains("обычная", html);
         Assert.Contains("текст", html);
     }
+    [Fact]
+    public void Collapsed_callout_is_a_closed_details()
+    {
+        var html = Render("> [!info]- Свёрнутый\n> текст\n");
+
+        Assert.Contains("<details class=\"callout callout-info is-collapsible is-collapsed\">", html);
+        Assert.Contains("<summary class=\"callout-title\">Свёрнутый</summary>", html);
+        Assert.Contains("<div class=\"callout-body\">", html);
+    }
+
+    [Fact]
+    public void Expanded_callout_is_an_open_details()
+    {
+        var html = Render("> [!info]+ Развёрнутый\n> текст\n");
+
+        Assert.Contains("<details class=\"callout callout-info is-collapsible\" open", html);
+        Assert.Contains("<summary class=\"callout-title\">Развёрнутый</summary>", html);
+    }
+
+    [Fact]
+    public void Callout_without_a_fold_sign_stays_a_div()
+        => Assert.Contains("<div class=\"callout callout-note\">", Render("> [!note] Заголовок\n> текст\n"));
+
+    [Fact]
+    public void Fold_sign_after_a_cyrillic_kind_is_still_a_callout()
+        => Assert.Contains("<summary class=\"callout-title\">Заголовок</summary>", Render("> [!заметка]- Заголовок\n> текст\n"));
+
 }

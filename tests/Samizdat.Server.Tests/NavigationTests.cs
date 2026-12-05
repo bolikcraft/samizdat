@@ -485,6 +485,51 @@ public class NavigationTests : IDisposable
     }
 
     [Fact]
+    public async Task Highlight_script_is_linked_on_the_article_page()
+    {
+        WriteArticle("a", "---\ntitle: Alpha\n---\nтекст\n");
+        var factory = StartFactory();
+        Register(factory, "a", "Alpha");
+        var client = LoginClient(factory);
+
+        var html = await client.GetStringAsync("/a");
+
+        Assert.Contains("<script src=\"/_app/highlight.js\" defer></script>", html);
+    }
+
+    [Fact]
+    public async Task Highlight_library_is_served_from_the_core_as_javascript()
+    {
+        var client = StartFactory().CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+
+        var response = await client.GetAsync("/_app/vendor/highlight.min.js");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Contains("javascript", response.Content.Headers.ContentType?.MediaType);
+    }
+    [Fact]
+    public async Task Formula_script_is_linked_on_the_article_page()
+    {
+        WriteArticle("a", "---\ntitle: Alpha\n---\nтекст\n");
+        var factory = StartFactory();
+        Register(factory, "a", "Alpha");
+        var client = LoginClient(factory);
+
+        var html = await client.GetStringAsync("/a");
+
+        Assert.Contains("<script src=\"/_app/formulas.js\" defer></script>", html);
+    }
+
+    [Fact]
+    public async Task Katex_files_are_served_from_the_core()
+    {
+        var client = StartFactory().CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+
+        Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/_app/vendor/katex/katex.min.js")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/_app/vendor/katex/katex.min.css")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/_app/vendor/katex/fonts/KaTeX_Main-Regular.woff2")).StatusCode);
+    }
+    [Fact]
     public async Task Layout_script_is_linked_in_the_head_without_defer()
     {
         WriteArticle("a", "---\ntitle: Alpha\n---\nтекст\n");

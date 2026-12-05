@@ -126,12 +126,20 @@ public class HtmlCleaningTests
     [Fact]
     public void Unknown_tag_is_removed_but_its_text_stays()
     {
-        var html = Render("<center>по центру</center>");
+        var html = Render("<custom>текст</custom>");
 
-        Assert.DoesNotContain("<center", html);
-        Assert.Contains("по центру", html);
+        Assert.DoesNotContain("<custom", html);
+        Assert.Contains("текст", html);
     }
 
+    [Fact]
+    public void Center_tag_keeps_its_text_and_its_alignment()
+    {
+        var html = Render("<center>по центру</center>");
+
+        Assert.Contains("<center>", html);
+        Assert.Contains("по центру", html);
+    }
     [Fact]
     public void Form_and_style_blocks_are_removed()
     {
@@ -234,6 +242,7 @@ public class HtmlCleaningTests
         Assert.Contains("type=\"checkbox\"", html);
         Assert.Contains("href=\"#fn:1\"", html);
         Assert.Contains("href=\"#fnref:1\"", html);
-        Assert.Contains("<span style=\"color:", html);
+        Assert.Contains("<pre><code class=\"language-csharp\">", html);
+        Assert.DoesNotContain("<span style=", html);
     }
 }
