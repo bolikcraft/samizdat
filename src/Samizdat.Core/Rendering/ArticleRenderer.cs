@@ -13,8 +13,9 @@ public sealed class ArticleRenderer
     /// (гостевая страница отдаёт вложения через свой маршрут).
     /// diagrams: блок mermaid идёт схемой для app/assets/diagrams.js, иначе обычным кодом.
     /// title — заголовок, который тема печатает в h1. Такой же заголовок первым блоком заметки не выводится.
+    /// reader — читает тела статей для вставок; без него вставка заметки остаётся ссылкой.
     public string Render(string markdown, string slug, IArticleLookup articles, string? attachmentBase = null,
-                         bool diagrams = false, string? title = null)
+                         bool diagrams = false, string? title = null, IArticleReader? reader = null)
     {
         var attachments = attachmentBase ?? $"/{slug}/";
 
@@ -22,6 +23,12 @@ public sealed class ArticleRenderer
         if (title is not null && document.FirstOrDefault() is HeadingBlock { Level: 1 } heading
             && string.Equals(HeadingId.TextOf(heading).Trim(), title.Trim(), StringComparison.Ordinal))
             document.Remove(heading);
+        EmbedContext? embeds = reader is null ? null : new EmbedContext(pipeline, articles, reader)
+        {
+            CurrentSlug = slug,
+            AttachmentBase = attachments,
+        };
+        if (embeds is not null) EmbedBlocks.Promote(document);
         CalloutTransformer.Apply(document);
         BlockIdTransformer.Apply(document);
         HeadingIdTransformer.Apply(document);
@@ -34,11 +41,12 @@ public sealed class ArticleRenderer
         // Рендерер кода ищем до вставки своего: MermaidRenderer отдаёт ему все прочие блоки.
         var code = renderer.ObjectRenderers.First(item => item.Accept(renderer, typeof(FencedCodeBlock)));
         renderer.ObjectRenderers.Insert(0, new MermaidRenderer(diagrams, code));
-        renderer.ObjectRenderers.Insert(0, new WikiLinkRenderer(slug, articles, attachments));
+        renderer.ObjectRenderers.Insert(0, new WikiLinkRenderer(slug, articles, attachments, embeds));
         renderer.ObjectRenderers.Insert(0, new CalloutRenderer());
         renderer.ObjectRenderers.Insert(0, new CommentBlockRenderer());
         renderer.ObjectRenderers.Insert(0, new CommentInlineRenderer());
         renderer.ObjectRenderers.Insert(0, new TaskMarkerRenderer());
+        if (embeds is not null) renderer.ObjectRenderers.Insert(0, new EmbedBlockRenderer(embeds));
         renderer.Render(document);
         writer.Flush();
         // Чистится весь html: Markdig режет строчный HTML на отдельные теги, по одному их не проверить.

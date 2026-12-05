@@ -51,6 +51,12 @@ public static partial class BlockIdTransformer
         }
     }
 
+    /// Снимает id со всех блоков: внутри вставки они повторили бы id статьи-источника.
+    public static void ClearIds(MarkdownDocument document)
+    {
+        foreach (var block in document.Descendants<Block>()) block.TryGetAttributes()?.Id = null;
+    }
+
     /// Блок с идентификатором "^id" или null.
     public static Block? Find(MarkdownDocument document, string id)
     {
