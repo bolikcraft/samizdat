@@ -104,6 +104,7 @@ public static class NoteEmbed
         if (context.Stack.Contains(slug) || context.Stack.Count >= MaxDepth) return EmbedResult.Cycle;
 
         var document = Markdig.Markdown.Parse(body, context.Pipeline);
+        TagCleanup.RemoveTagsInsideLinks(document);
         CalloutTransformer.Apply(document);
         BlockIdTransformer.Apply(document);
         EmbedBlocks.Promote(document);

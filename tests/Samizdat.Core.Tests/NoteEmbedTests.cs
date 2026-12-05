@@ -73,6 +73,17 @@ public class NoteEmbedTests
     }
 
     [Fact]
+    public void Tag_inside_a_link_text_stays_text_inside_an_embed()
+    {
+        var html = renderer.Render("![[Заметка]]", "s", Notes,
+                                   reader: Articles(("zametka", "[#тег](https://example.com) и ![#тег](x.png)")));
+
+        Assert.Contains("<a href=\"https://example.com\">#тег</a>", html);
+        Assert.Contains("alt=\"#тег\"", html);
+        Assert.DoesNotContain("class=\"tag\"", html);
+    }
+
+    [Fact]
     public void Headings_and_blocks_inside_an_embed_get_no_id()
     {
         var html = renderer.Render("![[Заметка]]\n\n![[Заметка#^abc]]", "s", Notes,
