@@ -109,5 +109,12 @@ public class FoldingScriptTests
         Assert.Contains("addEventListener(\"hashchange\"", script);
         Assert.Contains(".contains(", script);
         Assert.Contains("scrollIntoView", script);
+
+        // Цель — сам свёрнутый заголовок: он не имеет is-folded, различаем по is-collapsed.
+        var start = script.IndexOf("function openAbove(", StringComparison.Ordinal);
+        Assert.True(start >= 0);
+        var end = script.IndexOf("\n  function ", start + 1, StringComparison.Ordinal);
+        var body = end > start ? script[start..end] : script[start..];
+        Assert.Contains("is-collapsed", body);
     }
 }

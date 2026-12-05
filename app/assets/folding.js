@@ -146,19 +146,28 @@
       }
     }
     var ids = state[location.pathname] || [];
-    // Свёрнутый раздел лежит в другом свёрнутом: идём от его заголовка к родителю.
     var unfolded = false;
-    for (var folded = target && target.closest(".is-folded"); folded;) {
-      var heading = ownerHeading(folded);
-      if (heading) {
-        expand(heading);
-        var at = ids.indexOf(heading.id);
+    // Цель — сам свёрнутый заголовок или элемент раздела. Развернув заголовок, идём дальше:
+    // он может лежать в другом свёрнутом разделе.
+    for (var folded = target; folded;) {
+      if (folded.classList.contains("is-collapsed")) {
+        expand(folded);
+        var at = ids.indexOf(folded.id);
         if (at !== -1) ids.splice(at, 1);
         unfolded = true;
-      } else {
-        folded.classList.remove("is-folded");
+      } else if (folded = folded.closest(".is-folded")) {
+        var heading = ownerHeading(folded);
+        if (!heading) {
+          folded.classList.remove("is-folded");
+          continue;
+        }
+        expand(heading);
+        var owner = ids.indexOf(heading.id);
+        if (owner !== -1) ids.splice(owner, 1);
+        unfolded = true;
+        folded = heading;
       }
-      folded = heading ? heading.closest(".is-folded") : null;
+      if (folded) folded = folded.closest(".is-folded");
     }
     if (unfolded) {
       state[location.pathname] = ids;
