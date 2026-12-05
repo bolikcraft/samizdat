@@ -426,6 +426,32 @@ main article h3 { font-size: 1.3em; }
 main article h4 { font-size: 1.1em; }
 main article h5 { font-size: 1em; font-weight: 400; }
 main article h6 { font-size: 0.9em; font-weight: 400; }
+/* Сворачивание раздела, скрипт app/assets/folding.js. Класс is-collapsed у заголовка отличаем
+   по tabindex: тот же класс сервер ставит свёрнутой врезке. */
+main article :is(h2, h3, h4, h5, h6)[tabindex] { position: relative; cursor: pointer; }
+/* Стрелка в отступе слева от заголовка: видна при наведении и с клавиатуры. */
+main article h2[tabindex]::before, main article h3[tabindex]::before,
+main article h4[tabindex]::before, main article h5[tabindex]::before,
+main article h6[tabindex]::before {
+  content: "▾";
+  position: absolute;
+  left: -0.85rem;
+  width: 0.75rem;
+  text-align: center;
+  font-size: 0.7rem;
+  line-height: inherit;
+  color: var(--muted);
+  opacity: 0;
+}
+main article h2[tabindex]:hover::before, main article h3[tabindex]:hover::before,
+main article h4[tabindex]:hover::before, main article h5[tabindex]:hover::before,
+main article h6[tabindex]:hover::before,
+main article h2[tabindex]:focus-visible::before, main article h3[tabindex]:focus-visible::before,
+main article h4[tabindex]:focus-visible::before, main article h5[tabindex]:focus-visible::before,
+main article h6[tabindex]:focus-visible::before { opacity: 1; }
+main article .is-collapsed[tabindex]::before { transform: rotate(-90deg); }
+/* Заметка может нести свой display, поэтому !important. */
+main article .is-folded { display: none !important; }
 p, li { overflow-wrap: break-word; }
 a { color: var(--accent); }
 .date { color: var(--muted); font-size: 0.9rem; }

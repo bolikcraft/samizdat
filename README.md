@@ -30,7 +30,8 @@ the people you allow.
   the article again while the note has `publish: true`.
 - **Pages.** The server makes the HTML on request and keeps it in a cache. It shows wiki links,
   links to sections and blocks, embedded notes, image embeds, callouts, task lists, tags, tables,
-  footnotes and code with colors.
+  footnotes and code with colors. Sections fold by a click on a heading, and the reader's browser
+  remembers the folded sections.
 - **Obsidian syntax.** One line break in a note makes one line break on the page. Comments
   (`%%…%%`) do not go to the page or to the search index. Code gets its colors in the browser from
   highlight.js. Formulas are drawn in the browser by KaTeX. Each library loads only on a page that
