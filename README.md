@@ -150,10 +150,10 @@ collapsed callout also has `is-collapsed`. An expanded callout (`+`) has the `op
 title is `summary.callout-title`. When the reader selects the title, the browser adds the `open`
 attribute or removes it. The class `is-collapsed` does not change.
 
-A task item is `li.task-list-item` with an `input[type=checkbox]`. The input has `data-task` with the
-symbol from the note (`x`, `X`, `?`, `!` and so on). For a task that is not done, the attribute
-contains a space. A tag is `a.tag`, or `span.tag` on a guest page.
-An embedded note comes in `div.embed`.
+A task item is `li.task-list-item` with an `input[type=checkbox]`. The input has `data-task` with
+the symbol from the note (`x`, `X`, `?`, `!` and so on). For a task that is not done, the attribute
+contains a space. A tag is `a.tag`, or `span.tag` on a guest page. An embedded note comes in
+`div.embed`.
 
 A code block with a title (the text `title="app.js"` after the language name) comes in
 `div.code-block` with a `div.code-title` before the `pre`. The `code` element has the class
