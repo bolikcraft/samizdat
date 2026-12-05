@@ -486,6 +486,18 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
 
 blockquote { margin: 1.2rem 0; padding-left: 1rem; border-left: 4px solid var(--line); color: var(--muted); }
 
+main article li.task-list-item { list-style: none; }
+main article input[type="checkbox"] {
+  appearance: none; width: 1em; height: 1em; margin: 0 0.6em 0 0; position: relative; top: 0.1em;
+  vertical-align: middle; border: 1px solid var(--muted); border-radius: 4px;
+}
+main article input[type="checkbox"]:checked { background-color: var(--accent); border-color: var(--accent); }
+main article input[type="checkbox"]:checked::after {
+  content: ""; position: absolute; inset: 0; background: var(--bg);
+  -webkit-mask: url("/assets/callout-icons/check.svg") center / 70% no-repeat;
+  mask: url("/assets/callout-icons/check.svg") center / 70% no-repeat;
+}
+
 /* Врезки — как в Obsidian (app.css 1.15.1): без рамки и полосы, подложка — 10 % цвета типа, заголовок
    цветом типа с иконкой. Тип без своего правила и неизвестный тип получают синий, как там.
    Цвета типов лежат в палитрах выше, иконки — Lucide из комплекта Obsidian. */

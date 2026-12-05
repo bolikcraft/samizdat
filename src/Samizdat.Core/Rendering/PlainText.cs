@@ -39,6 +39,7 @@ public static class PlainText
         renderer.ObjectRenderers.Insert(0, new CalloutPlainRenderer());
         renderer.ObjectRenderers.Insert(0, new CommentBlockRenderer());
         renderer.ObjectRenderers.Insert(0, new CommentInlineRenderer());
+        renderer.ObjectRenderers.Insert(0, new TaskMarkerPlainRenderer());
         renderer.Render(document);
         writer.Flush();
         return writer.ToString();
@@ -53,6 +54,12 @@ public static class PlainText
                 renderer.Write(callout.Title).Write(" ");
             renderer.WriteChildren(callout);
         }
+    }
+
+    /// Отметка задачи в индекс не идёт: ищут текст задачи, а не скобки.
+    sealed class TaskMarkerPlainRenderer : HtmlObjectRenderer<TaskMarker>
+    {
+        protected override void Write(HtmlRenderer renderer, TaskMarker marker) { }
     }
 
     sealed class WikiLinkPlainRenderer : HtmlObjectRenderer<WikiLink>
