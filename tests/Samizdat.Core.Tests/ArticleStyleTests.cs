@@ -13,6 +13,9 @@ public class ArticleStyleTests
     [InlineData("main article figure")]
     [InlineData("main article figcaption")]
     [InlineData("main article dl")]
+    [InlineData("main article details:not(.callout)")]
+    [InlineData("main article ins")]
+    [InlineData("main article del")]
     public void Article_element_is_styled(string selector)
         => Assert.NotEqual("", StyleSheet.Rules(selector));
 
