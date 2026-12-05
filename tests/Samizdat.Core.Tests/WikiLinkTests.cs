@@ -67,11 +67,11 @@ public class WikiLinkTests
     }
 
     [Fact]
-    public void Link_with_an_anchor_leads_to_the_article()
+    public void Link_with_an_anchor_keeps_it()
     {
         var html = renderer.Render("см. [[proxmox#Диски]]", "s", Known);
 
-        Assert.Contains("<a href=\"/proxmox\">", html);
+        Assert.Contains("<a href=\"/proxmox#диски\">", html);
     }
 
     [Fact]
