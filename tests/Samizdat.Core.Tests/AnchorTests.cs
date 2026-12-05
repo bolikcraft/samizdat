@@ -24,6 +24,16 @@ public class AnchorTests
     }
 
     [Fact]
+    public void Dash_runs_collapse_and_edge_dashes_are_cut()
+    {
+        var html = renderer.Render("## Заголовок - Второй\n\n## -Край-\n\n## ___", "s", NoArticles.Instance);
+
+        Assert.Contains("<h2 id=\"заголовок-второй\">", html);
+        Assert.Contains("<h2 id=\"край\">", html);
+        Assert.Contains("<h2 id=\"___\">", html);
+    }
+
+    [Fact]
     public void Link_to_a_heading_of_the_same_article_points_to_its_id()
         => Assert.Contains("<a href=\"#привет-мир\">к разделу</a>", renderer.Render("[[#Привет мир|к разделу]]", "s", NoArticles.Instance));
 

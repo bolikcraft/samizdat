@@ -8,26 +8,25 @@ namespace Samizdat.Core.Rendering;
 /// Идентификатор заголовка в html: тот же получается и у заголовка, и у ссылки на него.
 public static class HeadingId
 {
-    /// Буквы и цифры остаются, пробел — "-"; пустой результат — "section".
+    /// Буквы и цифры остаются, пробел и "-" — один "-" между словами, по краям их нет;
+    /// пустой результат — "section".
     public static string Slug(string text)
     {
         var slug = new StringBuilder();
         var dash = false;
         foreach (var symbol in text)
         {
-            if (char.IsWhiteSpace(symbol))
+            if (symbol is '-' || char.IsWhiteSpace(symbol))
             {
                 dash = slug.Length > 0;
                 continue;
             }
-            if (!char.IsLetterOrDigit(symbol) && symbol is not ('-' or '_')) continue;
+            if (!char.IsLetterOrDigit(symbol) && symbol != '_') continue;
             if (dash) slug.Append('-');
             dash = false;
             slug.Append(char.ToLowerInvariant(symbol));
         }
-        // Только знаки («---») дают тот же запасной id, что и пустой текст.
-        var id = slug.ToString();
-        return id.Any(char.IsLetterOrDigit) ? id : "section";
+        return slug.Length == 0 ? "section" : slug.ToString();
     }
 
     /// Текст заголовка без разметки, как его видит читатель.

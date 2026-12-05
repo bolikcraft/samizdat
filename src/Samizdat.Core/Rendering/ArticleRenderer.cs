@@ -1,8 +1,6 @@
-using System.Text;
 using Markdig;
 using Markdig.Renderers;
 using Markdig.Syntax;
-using Markdig.Syntax.Inlines;
 using Markdown.ColorCode;
 
 namespace Samizdat.Core.Rendering;
