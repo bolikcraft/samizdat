@@ -41,6 +41,17 @@ public class CommentTests
     }
 
     [Fact]
+    public void Empty_inline_comment_leaves_no_percent_signs()
+    {
+        Assert.DoesNotContain("%", renderer.Render("%%%%", "s", NoArticles.Instance));
+        Assert.DoesNotContain("%", PlainText.Extract("%%%%"));
+    }
+
+    [Fact]
+    public void Three_percent_signs_stay_text()
+        => Assert.Contains("x %%% x", renderer.Render("x %%% x", "s", NoArticles.Instance));
+
+    [Fact]
     public void Unclosed_percent_signs_stay_text()
         => Assert.Contains("100%%", renderer.Render("100%% и", "s", NoArticles.Instance));
 

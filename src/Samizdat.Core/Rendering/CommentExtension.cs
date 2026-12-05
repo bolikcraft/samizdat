@@ -50,6 +50,8 @@ public sealed class CommentInlineParser : InlineParser
         if (slice.PeekChar() != '%') return false;
 
         var start = slice.Start;
+        // Открывающая пара — знаки 0 и 1, поиск закрытия идёт со второго.
+        slice.NextChar();
         slice.NextChar();
         while (slice.CurrentChar != '\0')
         {
