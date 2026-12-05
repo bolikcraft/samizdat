@@ -437,9 +437,13 @@ main article h6[tabindex]::before {
   position: absolute;
   left: -0.85rem;
   width: 0.75rem;
-  text-align: center;
-  font-size: 0.7rem;
+  /* Шрифт и строка — как у заголовка, поэтому знак стоит по центру его первой строки.
+     Размер знака уменьшает scale: единицы шрифта у псевдоэлемента считают от его же font-size,
+     поэтому отступ вниз на долю строки заголовка задать нельзя. */
+  font-size: inherit;
   line-height: inherit;
+  text-align: center;
+  transform: scale(0.7);
   color: var(--muted);
   opacity: 0;
 }
@@ -449,7 +453,7 @@ main article h6[tabindex]:hover::before,
 main article h2[tabindex]:focus-visible::before, main article h3[tabindex]:focus-visible::before,
 main article h4[tabindex]:focus-visible::before, main article h5[tabindex]:focus-visible::before,
 main article h6[tabindex]:focus-visible::before { opacity: 1; }
-main article .is-collapsed[tabindex]::before { transform: rotate(-90deg); }
+main article .is-collapsed[tabindex]::before { transform: rotate(-90deg) scale(0.7); }
 /* Заметка может нести свой display, поэтому !important. */
 main article .is-folded { display: none !important; }
 p, li { overflow-wrap: break-word; }
